@@ -24,20 +24,20 @@ section{padding:96px 22px;text-align:center;position:relative}
 .alt{background:var(--cr)}.dk{background:var(--old);color:#f7efdc}.dk h2{color:#f7efdc}
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s,transform 1.1s}.rv.in{opacity:1;transform:none}
 /* portadas */
-#gate{position:fixed;inset:0;z-index:100;background:#c9a9ad;overflow:hidden;transition:opacity 1.1s}
+#gate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#dfc3c7,#bf979e);overflow:hidden;transition:opacity 1.1s}
 .st{position:absolute;inset:0;overflow:hidden}.st picture{display:contents}
 .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .s1 img{transition:transform 1.7s cubic-bezier(.55,0,.2,1),opacity 1.3s .35s,filter 1.4s}
 .s1.go{pointer-events:none}.s1.go img{transform:scale(1.9);opacity:0;filter:blur(8px)}
 .s1.go .bt,.s1.go .lb{opacity:0;transition:opacity .4s}
 .s2 .dc img{transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.s2.in .dc img{transform:none}
-.dr{position:absolute;inset:0;transition:transform 1.7s cubic-bezier(.65,0,.25,1)}.open{background:transparent!important}.open .dr{filter:drop-shadow(0 0 16px rgba(70,35,45,.5))}
+.dr{position:absolute;inset:0;transition:transform 1.7s cubic-bezier(.65,0,.25,1)}.open{background:transparent!important}.fb{position:absolute;left:50%;top:30%;transform:translateX(-50%);font:400 clamp(74px,17vmin,150px)/1 'Pinyon Script',cursive;color:#fff;text-shadow:0 2px 14px rgba(110,60,80,.55);white-space:nowrap}.open .dr{filter:drop-shadow(0 0 16px rgba(70,35,45,.5))}
 .dc{position:absolute;inset:0;overflow:hidden}.dl .dc{clip-path:inset(0 50% 0 0)}.dd .dc{clip-path:inset(0 0 0 50%)}
 .open .dl{transform:translateX(-102%)}.open .dd{transform:translateX(102%)}
-.bt{position:absolute;z-index:5;border:0;border-radius:50%;cursor:pointer;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.16),transparent 68%);-webkit-tap-highlight-color:transparent}
+.bt{left:50%;top:50%;width:150px;height:150px;position:absolute;z-index:5;border:0;border-radius:50%;cursor:pointer;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.16),transparent 68%);-webkit-tap-highlight-color:transparent}
 .bt:before,.bt:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.92);box-shadow:0 0 14px rgba(255,255,255,.55);animation:rp 2.6s ease-out infinite}.bt:after{animation-delay:1.3s}
 @keyframes rp{0%{transform:scale(.84);opacity:.95}100%{transform:scale(1.4);opacity:0}}
-.lb{position:absolute;z-index:5;transform:translateX(-50%);white-space:nowrap;pointer-events:none;color:#fff;font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 4px rgba(70,30,45,.9);background:rgba(120,65,85,.42);padding:7px 16px 7px 19px;border-radius:30px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.lb{left:50%;top:62%;position:absolute;z-index:5;transform:translateX(-50%);white-space:nowrap;pointer-events:none;color:#fff;font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 4px rgba(70,30,45,.9);background:rgba(120,65,85,.42);padding:7px 16px 7px 19px;border-radius:30px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .s2 .bt,.s2 .lb{opacity:0;pointer-events:none;transition:opacity .9s}.s2.rdy .bt{opacity:1;pointer-events:auto}.s2.rdy .lb{opacity:1}
 .open .bt,.open .lb{opacity:0!important;transition:opacity .4s!important;pointer-events:none!important}
 /* nav */
@@ -87,7 +87,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.hz>*{opacity:1;transform:none}}
 </style></head>
 <body class="lock">
-<div id="gate"><div class="st s2" id="s2"><div class="dr dl"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="Monograma K y E" draggable="false" fetchpriority="low"></picture></div></div><div class="dr dd"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="Monograma K y E" draggable="false" fetchpriority="low"></picture></div></div><button class="bt" id="b2" aria-label="Abrir la invitación"></button><p class="lb">Toca el lazo para abrir</p></div><div class="st s1" id="s1"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-1-h.jpg"><img src="fotos/portada-1-v.jpg" alt="Monograma K y E" draggable="false" fetchpriority="high"></picture><button class="bt" id="b1" aria-label="Abrir la carta"></button><p class="lb">Toca el sello para abrir</p></div></div>
+<div id="gate"><div class="st s2" id="s2"><div class="fb">K y E</div><div class="dr dl"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="Monograma K y E" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="low"></picture></div></div><div class="dr dd"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="Monograma K y E" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="low"></picture></div></div><button class="bt" id="b2" aria-label="Abrir la invitación"></button><p class="lb">Toca el lazo para abrir</p></div><div class="st s1" id="s1"><div class="fb">K y E</div><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-1-h.jpg"><img src="fotos/portada-1-v.jpg" alt="Monograma K y E" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="high"></picture><button class="bt" id="b1" aria-label="Abrir la carta"></button><p class="lb">Toca el sello para abrir</p></div></div>
 <nav id="nv"><a class="lg" href="#inicio">K &amp; E</a><div class="ls"><a href="#historia">Historia</a><a href="#fecha">Save the date</a><a href="#momentos">Momentos</a><a href="#itinerario">Itinerario</a><a href="#regalos">Regalos</a></div><a class="pill" href="#confirmar">Confirmar</a></nav>
 
 <section id="hero"><div id="inicio" class="hz"><span class="ey">Nos casamos</span><h1>Karen <i>♥</i> Edinson</h1><div class="d">05 · 02 · 2027</div><div style="margin-top:6px">Araucanía</div></div><a class="sd" href="#historia">Ver invitación ⌄</a></section>

@@ -41,20 +41,34 @@ section{padding:96px 22px;text-align:center;position:relative}
 .s2 .bt,.s2 .lb{opacity:0;pointer-events:none;transition:opacity .9s}.s2.rdy .bt{opacity:1;pointer-events:auto}.s2.rdy .lb{opacity:1}
 .open .bt,.open .lb{opacity:0!important;transition:opacity .4s!important;pointer-events:none!important}
 
-/* sellos vivos: respiran y reaccionan al toque */
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-@keyframes press{0%{transform:scale(1)}28%{transform:scale(.93) rotate(-1.6deg)}58%{transform:scale(1.05) rotate(1.2deg)}100%{transform:scale(1)}}
-@keyframes ripple{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.2);opacity:0}}
-.s1:not(.tap):not(.go) img{animation:breathe 5.5s ease-in-out infinite}
-.s1.tap img{animation:press .5s ease-out}
-.s2.rdy:not(.tap) .dc img{animation:breathe 5.5s ease-in-out infinite}
-.s2.tap .dc img{animation:press .5s ease-out}
+/* sellos vivos: el medallón (sello / nudo del lazo) se mueve solo, sobre la carta */
+.disc{position:absolute;z-index:4;border-radius:50%;pointer-events:none;background-repeat:no-repeat;will-change:transform;transform:translate(-50%,-50%);overflow:hidden}
+.disc:after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);mix-blend-mode:soft-light}
+.s1 .disc,.s2.rdy .disc{animation:pulse 4.2s ease-in-out infinite}
+.s1 .disc:after,.s2.rdy .disc:after{animation:glint 4.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.035)}}
+@keyframes glint{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@keyframes lift{0%{transform:translate(-50%,-50%) scale(1) rotate(0);box-shadow:0 0 0 rgba(50,15,30,0)}
+ 22%{transform:translate(-50%,-50%) scale(1.1) rotate(-3.5deg);box-shadow:0 18px 30px rgba(50,15,30,.5)}
+ 45%{transform:translate(-50%,-50%) scale(1.07) rotate(3deg);box-shadow:0 14px 26px rgba(50,15,30,.45)}
+ 68%{transform:translate(-50%,-50%) scale(1.09) rotate(-2deg);box-shadow:0 16px 28px rgba(50,15,30,.45)}
+ 100%{transform:translate(-50%,-50%) scale(1) rotate(0);box-shadow:0 0 0 rgba(50,15,30,0)}}
+@keyframes ripple{0%{transform:scale(.9);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.tap .disc{animation:lift .62s cubic-bezier(.3,.6,.3,1) both}
+.tap .disc:after{animation:glint .62s ease-out both}
+.open .disc,.s1.go .disc{display:none}
 .bt:active{transform:translate(-50%,-50%) scale(.92)}
-.bt.hit:after{animation:ripple .7s ease-out 1}
+.bt.hit:after{animation:ripple .8s ease-out 1}
 .st img{-webkit-touch-callout:none}
 .s1 .lb,.s2.rdy .lb{animation:fl 2.6s ease-in-out infinite}@keyframes fl{0%,100%{opacity:.8}50%{opacity:1}}
 input,select,textarea{font-size:16px}
-.solo{grid-template-columns:1fr!important;text-align:center}.solo>.arch,.solo>.arches{display:none}
+/* maqueta: espacios de fotos */
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(150deg,#f3dfe1,#d9b7bd 55%,#c9a0a8);color:rgba(255,255,255,.95);text-shadow:0 1px 6px rgba(110,60,80,.45);font-size:0;user-select:none}
+.ph b{font:400 44px/1 'Pinyon Script',cursive}.ph small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:600}
+.sp>.arch{width:100%}
+.arch .ph{width:100%;height:100%;border-radius:999px 999px 6px 6px}.arches .arch:last-child .ph{border-radius:999px}
+.mood.ph{width:100%;max-width:360px;aspect-ratio:3/4;border:8px solid #fffaf0;box-shadow:0 10px 26px rgba(40,30,10,.25);margin:0 auto;cursor:default}
+.cf .ph{height:100%;aspect-ratio:3/4;border:7px solid #fffaf0;box-shadow:0 18px 40px rgba(40,30,10,.35);border-radius:3px;max-width:78vw}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,44px) 14px;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
 nav.sol{background:rgba(251,247,238,.95);backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 0 rgba(218,144,22,.4)}
@@ -63,7 +77,7 @@ nav .ls{display:flex;gap:30px}nav .ls a{color:inherit;text-decoration:none;font-
 .pill{display:inline-block;padding:10px 26px;border-radius:40px;border:1px solid currentColor;color:inherit;text-decoration:none;background:none;font:600 13px 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .fill{background:var(--wine);border-color:var(--wine);color:#fff}
 /* portada */
-#hero{height:100vh;height:100svh;min-height:560px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff;background:linear-gradient(rgba(25,30,15,.25),rgba(25,30,15,.62)),url(fotos/foto-36.jpg) center/cover #3b4527;padding-bottom:12vh}
+#hero{height:100vh;height:100svh;min-height:560px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff;background:linear-gradient(rgba(25,30,15,.25),rgba(25,30,15,.62)),url(fotos/foto-36.jpg) center/cover,radial-gradient(circle at 50% 35%,#6d7a4a,#3b4527 70%) #3b4527;padding-bottom:12vh}
 #hero h1{font-weight:300;font-size:clamp(50px,11vw,118px);line-height:1;margin:12px 0 18px;letter-spacing:.01em}#hero h1 i{font-style:normal;color:#e58a9c;font-size:.45em;vertical-align:middle;padding:0 .25em}
 #hero .d{font-size:18px;letter-spacing:.35em}#hero .ey{color:#fff;opacity:.9}
 .sd{position:absolute;bottom:22px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-decoration:none;opacity:.85}
@@ -119,7 +133,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.hz>*{opacity:1;transform:none}}
 </style></head>
 <body class="lock">
-<div id="gate"><div class="st s2" id="s2"><div class="dr dl"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="Monograma K y E" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="low"></picture></div></div><div class="dr dd"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="Monograma K y E" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="low"></picture></div></div><button class="bt" id="b2" aria-label="Abrir la invitación"></button><p class="lb">Toca el lazo para abrir</p></div><div class="st s1" id="s1"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-1-h.jpg"><img src="fotos/portada-1-v.jpg" alt="Monograma K y E" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="high"></picture><button class="bt" id="b1" aria-label="Abrir la carta"></button><p class="lb">Toca el sello para abrir</p></div></div>
+<div id="gate"><div class="st s2" id="s2"><div class="dr dl"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="Monograma K y E" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="low"></picture></div></div><div class="dr dd"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="Monograma K y E" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="low"></picture></div></div><div class="disc" id="d2"></div><button class="bt" id="b2" aria-label="Abrir la invitación"></button><p class="lb">Toca el lazo para abrir</p></div><div class="st s1" id="s1"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-1-h.jpg"><img src="fotos/portada-1-v.jpg" alt="Monograma K y E" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="high"></picture><div class="disc" id="d1"></div><button class="bt" id="b1" aria-label="Abrir la carta"></button><p class="lb">Toca el sello para abrir</p></div></div>
 <nav id="nv"><a class="lg" href="#inicio">K &amp; E</a><div class="ls"><a href="#historia">Historia</a><a href="#fecha">Save the date</a><a href="#momentos">Momentos</a><a href="#itinerario">Itinerario</a><a href="#regalos">Regalos</a></div><a class="pill" href="#confirmar">Confirmar</a></nav>
 
 <section id="hero"><div id="inicio" class="hz"><span class="ey">Nos casamos</span><h1>Karen <i>♥</i> Edinson</h1><div class="d">05 · 02 · 2027</div><div style="margin-top:6px">Araucanía</div></div><a class="sd" href="#historia">Ver invitación ⌄</a></section>
@@ -169,23 +183,19 @@ const io=new IntersectionObserver(l=>l.forEach(x=>{x.target.vis=x.isIntersecting
 $$('.rv').forEach(e=>io.observe(e));
 const lb=s=>{$('#lb img').src=s;$('#lb').classList.add('on')};
 document.addEventListener('click',e=>{if(e.target.matches('.zm'))lb(e.target.src);else if(e.target.closest('#lb'))$('#lb').classList.remove('on')});
-const cfs=[];
-$$('.cf').forEach(async c=>{
- const all=c.dataset.ids.split(','),ids=(await Promise.all(all.map(i=>new Promise(r=>{const m=new Image();m.onload=()=>r(i);m.onerror=()=>r(null);m.src=`fotos/foto-${i}.jpg`})))).filter(Boolean);
- if(!ids.length){c.closest('section').style.display='none';return}
- const n=ids.length,w=c.parentElement,ds=$('.dots',w);let cur=0;
- if(n<2)$$('.ar',w).forEach(x=>x.style.display='none');
+const cfs=$$('.cf').map(c=>{
+ const ids=c.dataset.ids.split(','),n=ids.length,w=c.parentElement,ds=$('.dots',w);let cur=0;
  c.innerHTML=ids.map((i,k)=>`<figure><img src="fotos/foto-${i}.jpg" alt="Karen y Edinson, foto ${k+1}" draggable="false"></figure>`).join('');
  ds.innerHTML=ids.map(()=>'<i></i>').join('');
  const fg=$$('figure',c),dd=$$('i',ds);
  const go=k=>{cur=(k+n)%n;const m=innerWidth<700;fg.forEach((f,j)=>{let d=j-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d),x=d*(m?88:190)+Math.sign(d)*(m?46:80);
   f.style.transform=`translateX(-50%) translateX(${x}px) translateZ(${-Math.min(a,3)*150}px) rotateY(${-Math.sign(d)*Math.min(a,1)*40}deg)`;
   f.style.zIndex=20-a;f.style.opacity=a>3?0:1-a*.18;f.style.filter=a?'brightness(.72)':'none';f.style.pointerEvents=a>3?'none':'auto'});dd.forEach((e,j)=>e.classList.toggle('on',j==cur))};
- c.onclick=e=>{const f=e.target.closest('figure');if(!f)return;const j=fg.indexOf(f);j==cur?lb($('img',f).src):go(j)};
+ c.onclick=e=>{const f=e.target.closest('figure');if(!f)return;const j=fg.indexOf(f);if(j!=cur)go(j);else{const im=$('img',f);im&&lb(im.src)}};
  $('.pv',w).onclick=()=>go(cur-1);$('.nx',w).onclick=()=>go(cur+1);
  let x0=null;c.onpointerdown=e=>x0=e.clientX;c.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>45)go(cur+(e.clientX<x0?1:-1));x0=null};
  let h=0;w.onmouseenter=()=>h=1;w.onmouseleave=()=>h=0;io.observe(w);addEventListener('resize',()=>go(cur));go(0);
- cfs.push({go:()=>go(cur+1),ok:()=>n>1&&!h&&w.vis});
+ return {go:()=>go(cur+1),ok:()=>!h&&w.vis};
 });
 setInterval(()=>{if(!paused&&!red&&!document.body.classList.contains('lock'))cfs.forEach(c=>c.ok()&&c.go())},4200);
 $('#ps').onclick=function(){paused=!paused;this.textContent=paused?'▶':'❚❚'};
@@ -196,15 +206,17 @@ function place(){['s1','s2'].forEach(k=>{const st=$('#'+k);if(!st)return;const i
  const vw=innerWidth,vh=innerHeight,iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(vw/iw,vh/ih),[fx,fy,kk]=FP[k][iw>ih?'h':'v'],
  x=(vw-iw*sc)/2+fx*iw*sc,y=Math.min(vh*.88,Math.max(vh*.12,(vh-ih*sc)/2+fy*ih*sc)),d=Math.max(74,kk*iw*sc*(k=='s2'?1.5:1)),b=$('.bt',st),l=$('.lb',st);
  Object.assign(b.style,{left:x+'px',top:y+'px',width:d+'px',height:d+'px'});Object.assign(l.style,{left:x+'px',top:Math.min(vh-48,y+d/2+20)+'px'});
- $$('img',st).forEach(i=>i.style.transformOrigin=x+'px '+y+'px')})}
+ const yr=(vh-ih*sc)/2+fy*ih*sc,dc=$('.disc',st),D=d*(k=='s2'?.82:1);
+ Object.assign(dc.style,{left:x+'px',top:yr+'px',width:D+'px',height:D+'px',backgroundImage:`url("${im.currentSrc||im.src}")`,backgroundSize:iw*sc+'px '+ih*sc+'px',backgroundPosition:((vw-iw*sc)/2-(x-D/2))+'px '+((vh-ih*sc)/2-(yr-D/2))+'px'})})}
 $$('#gate img').forEach(i=>{i.addEventListener('load',place);i.complete&&place()});addEventListener('resize',place);
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}};
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate([30,40,20])}catch(e){}};
 $('#b1').onclick=function(){if(this.dis)return;this.dis=1;buzz();const s=$('#s1'),n=$('#s2');this.classList.add('hit');s.classList.add('tap');
- setTimeout(()=>{s.classList.remove('tap');s.classList.add('go');n.classList.add('in');setTimeout(()=>n.classList.add('rdy'),red?100:1500);setTimeout(()=>s.remove(),red?300:1900)},red?0:480)};
+ setTimeout(()=>{s.classList.remove('tap');s.classList.add('go');n.classList.add('in');setTimeout(()=>n.classList.add('rdy'),red?100:1500);setTimeout(()=>s.remove(),red?300:1900)},red?0:650)};
 $('#b2').onclick=function(){if(this.dis)return;this.dis=1;buzz();const s=$('#s2');this.classList.add('hit');s.classList.add('tap');
- setTimeout(()=>{gate.classList.add('open');setTimeout(()=>{document.body.classList.remove('lock');document.body.classList.add('go')},red?100:1100);setTimeout(()=>gate.style.opacity=0,red?200:2300);setTimeout(()=>gate.remove(),red?600:3500)},red?0:480)};
-/* si falta alguna foto, se oculta sin romper el diseño */
-const miss=t=>{if(t.tagName!=='IMG'||t.closest('#gate')||t.closest('.cf'))return;(t.closest('.arch,.mood')||t).style.display='none';const sp=t.closest('.sp');if(sp&&$$('.arch',sp).every(x=>x.style.display=='none'))sp.classList.add('solo')};
+ setTimeout(()=>{gate.classList.add('open');setTimeout(()=>{document.body.classList.remove('lock');document.body.classList.add('go')},red?100:1100);setTimeout(()=>gate.style.opacity=0,red?200:2300);setTimeout(()=>gate.remove(),red?600:3500)},red?0:650)};
+/* maqueta: si falta una foto, se muestra un espacio reservado */
+const PH='<b>♥</b><small>Tu foto</small>';
+const miss=t=>{if(t.tagName!=='IMG'||t.closest('#gate')||t.dataset.ph)return;t.dataset.ph=1;const d=document.createElement('div');d.className='ph'+(t.classList.contains('mood')?' mood':'');d.innerHTML=PH;t.replaceWith(d)};
 addEventListener('error',e=>miss(e.target),true);addEventListener('load',()=>$$('img').forEach(i=>i.complete&&!i.naturalWidth&&miss(i)));
 $('#cal').innerHTML=['L','M','M','J','V','S','D'].map(d=>`<span class="h2">${d}</span>`).join('')+Array.from({length:28},(_,i)=>`<span class="${i==4?'on':''}">${i+1}</span>`).join('');
 const T=new Date('2027-02-05T16:00:00-03:00');

@@ -2,10 +2,10 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karen &amp; Edinson · 5 de febrero de 2027</title>
-<meta name="description" content="Karen y Edinson se casan el 5 de febrero de 2027 en Temuco, Araucanía. Te invitamos a celebrar con nosotros.">
+<meta name="description" content="Karen y Edinson se casan el 5 de febrero de 2027 en Hornitos de Huichahue, Temuco. Te invitamos a celebrar con nosotros.">
 <meta name="theme-color" content="#c9a9ad">
-<meta property="og:title" content="Karen &amp; Edinson · Nos casamos"><meta property="og:description" content="5 de febrero de 2027 · Temuco, Araucanía. Te invitamos a celebrar con nosotros."><meta property="og:type" content="website"><meta property="og:image" content="https://dirtybossbooking-spec.github.io/karen-y-edison/fotos/portada-2-h.jpg">
-<link rel="preload" as="image" href="poster.jpg" fetchpriority="high">
+<meta property="og:title" content="Karen &amp; Edinson · Nos casamos"><meta property="og:description" content="5 de febrero de 2027 · Hornitos de Huichahue, Temuco. Te invitamos a celebrar con nosotros."><meta property="og:type" content="website"><meta property="og:image" content="https://dirtybossbooking-spec.github.io/karen-y-edison/final-pc.jpg">
+<link rel="preload" as="image" href="poster-movil.jpg" media="(max-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="poster-pc.jpg" media="(min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -98,27 +98,46 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  .cdn{gap:8px}.cdn div{width:22vw;max-width:78px}.cdn b{font-size:32px}.cf{height:clamp(380px,100vw,460px)}.ar{width:40px;height:40px;font-size:24px}
  .arch{max-width:300px}.arches .arch:last-child{margin-bottom:36px}.tl b{font-size:21px}.tl div{grid-template-columns:46px 1fr;gap:12px}.tl i{width:46px;height:46px;font-size:19px}footer .sc{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.hz>*,.fr>*{opacity:1;transform:none}}
-#gate{background:#efe3d0 url(poster.jpg) center/cover no-repeat!important}#gate video,#gate .fin{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#gate .fin{background:url(final.jpg) center/cover no-repeat;opacity:0;transition:opacity .6s}#gate.end .fin{opacity:1}
+#gate{background:#efe3d0 var(--poster) center/cover no-repeat!important}
+#gate .bgb,#gate .bgb2{position:absolute;inset:-8%;filter:blur(30px);transform:scale(1.1)}
+#gate .bgb{background:var(--poster) center/cover}
+#gate .bgb2{background:var(--final) center/cover;opacity:0;transition:opacity .8s}#gate.end .bgb2{opacity:1}
+#gate video,#gate .fin{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+#gate .fin{background:var(--final) center/cover no-repeat;opacity:0;transition:opacity .6s}#gate.end .fin{opacity:1}
+@media (min-aspect-ratio:9/16){#gate.mv video,#gate.mv .fin{left:50%;width:auto;aspect-ratio:9/16;transform:translateX(-50%);box-shadow:0 0 60px rgba(90,60,30,.35)}}
 </style></head>
 <body class="lock">
 <div id="gate" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
-<video id="gv" src="intro.mp4" poster="poster.jpg" muted playsinline webkit-playsinline preload="auto"></video><div class="fin"></div></div>
+<div class="bgb"></div><div class="bgb2"></div><video id="gv" muted playsinline webkit-playsinline preload="auto"></video><div class="fin"></div></div>
+
+<script>
+/* Elige el video según la pantalla: horizontal (PC) o vertical (celular) */
+(function(){var g=document.getElementById('gate'),v=document.getElementById('gv'),
+S={pc:{v:'intro-pc.mp4',p:'poster-pc.jpg',f:'final-pc.jpg'},mv:{v:'intro-movil.mp4',p:'poster-movil.jpg',f:'final-movil.jpg'}},cur=null;
+function use(k){if(cur===k)return;cur=k;var o=S[k];g.classList.toggle('mv',k==='mv');g.style.setProperty('--poster','url('+o.p+')');g.style.setProperty('--final','url('+o.f+')');v.poster=o.p;v.src=o.v;v.load()}
+function pick(){return matchMedia('(min-aspect-ratio:1/1)').matches?'pc':'mv'}
+window.__gate={use:use,pick:pick,cur:function(){return cur},started:false};
+use(pick());
+addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
+})();
+</script>
 
 <nav id="nv"><a class="lg" href="#inicio">K &amp; E</a><div class="ls"><a href="#historia">Historia</a><a href="#fecha">Fecha</a><a href="#momentos">Momentos</a><a href="#itinerario">Itinerario</a><a href="#regalos">Regalos</a><a href="#contacto">Contacto</a></div><a class="pill" href="#confirmar">Confirmar</a></nav>
 
-<section id="hero"><div id="inicio" class="hz"><span class="ey">Nos casamos</span><h1>Karen <i>♥</i> Edinson</h1><div class="d">05 · 02 · 2027</div><div style="margin-top:6px">Temuco · Araucanía</div></div><a class="sd" href="#historia">Ver invitación ⌄</a></section>
+<section id="hero"><div id="inicio" class="hz"><span class="ey">Nos casamos</span><h1>Karen <i>♥</i> Edinson</h1><div class="d">05 · 02 · 2027</div><div style="margin-top:6px">Hornitos de Huichahue · Temuco</div></div><a class="sd" href="#historia">Ver invitación ⌄</a></section>
 
 <section id="historia"><div class="w sp rv"><div class="arch"><img src="fotos/foto-13.jpg" alt="Karen y Edinson a orillas del lago"></div>
 <div><span class="ey">Nuestra historia</span><h2>Cómo empezó todo</h2>
 <em>Quién diría que aquel primer encuentro marcaría el comienzo de todo. Lo que empezó como una simple amistad se fue tejiendo con complicidad, sin imaginar que el destino nos guardaba este presente.</em>
 <p>Con los años, esa conexión se convirtió en nuestro hogar, y el amor, en el motor de nuestra familia. Hoy queremos celebrar todo lo construido y el comienzo de este nuevo capítulo, rodeados de quienes han sido parte de nuestra historia.</p><p class="sc" style="font-size:38px">Karen y Edinson</p></div></div></section>
 
-<section id="fecha" class="dk"><div class="n rv"><span class="ey">Reserva la fecha</span><div style="font-size:24px;letter-spacing:.3em;text-transform:uppercase">Viernes</div><div class="big">5</div><div style="font-size:26px;letter-spacing:.2em;text-transform:uppercase">Febrero 2027</div><div style="opacity:.85;margin-top:4px">Temuco, Araucanía</div>
+<section id="fecha" class="dk"><div class="n rv"><span class="ey">Reserva la fecha</span><div style="font-size:24px;letter-spacing:.3em;text-transform:uppercase">Viernes</div><div class="big">5</div><div style="font-size:26px;letter-spacing:.2em;text-transform:uppercase">Febrero 2027</div><div style="opacity:.85;margin-top:4px">Hornitos de Huichahue<br>Temuco, Chile</div>
 <div class="cal" id="cal"></div>
+<a class="pill" style="margin-top:20px" href="https://www.google.com/maps/search/?api=1&query=Hornitos+de+Huichahue+Temuco+Chile" target="_blank" rel="noopener">Cómo llegar</a>
 <span class="ey" style="margin-top:34px;color:#f0c36a">Faltan</span>
 <div class="cdn" id="cd"><div><b>--</b>días</div><div><b>--</b>horas</div><div><b>--</b>min</div><div><b>--</b>seg</div></div>
 <p style="opacity:.85;margin-bottom:22px">Para que celebremos juntos</p>
-<a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio%20Karen%20y%20Edinson&dates=20270205T190000Z/20270206T050000Z&location=Temuco%2C%20Araucan%C3%ADa" target="_blank" rel="noopener">Agregar al calendario</a></div></section>
+<a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio%20Karen%20y%20Edinson&dates=20270205T190000Z/20270206T050000Z&location=Hornitos%20de%20Huichahue%2C%20Temuco%2C%20Chile" target="_blank" rel="noopener">Agregar al calendario</a></div></section>
 
 <section class="alt"><div class="n rv"><span class="ey">Código de vestimenta</span><h2>Casual elegante</h2><div class="rule">✦</div>
 <p>Nuestra celebración es campestre. Te sugerimos calzado cómodo para disfrutar del entorno al aire libre y un abrigo ligero para la noche.</p>
@@ -150,13 +169,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <form id="f"><label>Nombre completo<input id="nm" required maxlength="60" autocomplete="name"></label><label>Asistencia<select id="as"><option value="1">Sí, asistiré</option><option value="0">No podré asistir</option></select></label><label id="ql">Cantidad de personas<input id="qt" type="number" min="1" max="10" value="1" inputmode="numeric"></label><button class="pill fill" type="submit">Confirmar</button></form></div>
 <div id="ok"><span class="ey">Respuesta lista</span><h3 id="gr"></h3><p id="ms"></p><div class="rs"><span id="rn"></span><span id="ra"></span></div>
 <a class="pill fill" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><p style="margin-top:14px;font-size:16px;opacity:.8">Toca el botón para que tu respuesta les llegue a Karen y Edinson.</p>
-<a class="pill" id="ic" target="_blank" rel="noopener" style="margin-top:8px" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio%20Karen%20y%20Edinson&dates=20270205T190000Z/20270206T050000Z&location=Temuco%2C%20Araucan%C3%ADa">Agregar al calendario</a><br><button class="lk" id="ch">Cambiar mi respuesta</button></div></div></section>
+<a class="pill" id="ic" target="_blank" rel="noopener" style="margin-top:8px" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio%20Karen%20y%20Edinson&dates=20270205T190000Z/20270206T050000Z&location=Hornitos%20de%20Huichahue%2C%20Temuco%2C%20Chile">Agregar al calendario</a><br><button class="lk" id="ch">Cambiar mi respuesta</button></div></div></section>
 
 <section id="contacto" class="alt"><div class="n rv"><span class="ey">Contacto</span><h2>Contáctanos</h2><p>Si tienes alguna pregunta, no dudes en contactarnos.</p>
 <div class="ct"><span class="ey">Novia</span><h3>Karen</h3><a href="tel:+56956237519">+56 9 5623 7519</a><br><a class="lk" href="https://wa.me/56956237519" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
 <div class="ct" style="border:0"><span class="ey">Novio</span><h3>Edinson</h3><a href="tel:+56945345091">+56 9 4534 5091</a><br><a class="lk" href="https://wa.me/56945345091" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></div></section>
 
-<footer><div class="sc">Karen &amp; Edinson</div><div style="letter-spacing:.3em">05 · 02 · 2027 · TEMUCO, ARAUCANÍA</div></footer>
+<footer><div class="sc">Karen &amp; Edinson</div><div style="letter-spacing:.3em">05 · 02 · 2027 · HORNITOS DE HUICHAHUE, TEMUCO</div></footer>
 <div id="lb"><img alt=""></div>
 
 <script>
@@ -186,10 +205,10 @@ const gate=$('#gate'),gv=$('#gv');let started=false,opened=false;
 function openSite(){if(opened)return;opened=true;gate.classList.add('end');
  setTimeout(()=>{gate.style.opacity=0;document.body.classList.remove('lock');document.body.classList.add('go');scrollTo(0,0)},red?200:1600);
  setTimeout(()=>gate.remove(),red?900:2900)}
-function tap(){if(started)return;started=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+function tap(){if(started)return;started=true;window.__gate.started=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
  const p=gv.play();if(p&&p.catch)p.catch(()=>{started=false})}
 gv.addEventListener('ended',openSite);
-gv.addEventListener('error',()=>{started=true;openSite()}); /* si el video no carga, entra igual a la invitación */
+let retried=false;gv.addEventListener('error',()=>{if(!retried){retried=true;window.__gate.use(window.__gate.cur()==='pc'?'mv':'pc');return}started=true;openSite()}); /* si un video no carga, prueba el otro; si ninguno carga, entra igual a la invitación */
 gate.addEventListener('click',tap);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
 /* si falta una foto, se muestra un espacio reservado */
 const miss=t=>{if(t.tagName!=='IMG'||t.closest('#gate')||t.dataset.ph)return;t.dataset.ph=1;const d=document.createElement('div');d.className='ph';d.innerHTML='<b>♥</b>';const f=t.closest('figure');if(f)f.style.width='260px';t.replaceWith(d)};

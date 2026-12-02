@@ -4,7 +4,7 @@
 <title>Karen &amp; Edinson · 5 de febrero de 2027</title>
 <meta name="description" content="Karen y Edinson se casan el 5 de febrero de 2027 en Hornitos de Huichahue, Temuco. Te invitamos a celebrar con nosotros.">
 <meta name="theme-color" content="#c9a9ad">
-<meta property="og:title" content="Karen &amp; Edinson · Nos casamos"><meta property="og:description" content="5 de febrero de 2027 · Hornitos de Huichahue, Temuco. Te invitamos a celebrar con nosotros."><meta property="og:type" content="website"><meta property="og:image" content="https://dirtybossbooking-spec.github.io/karen-y-edison/final-pc.png">
+<meta property="og:title" content="Karen &amp; Edinson · Nos casamos"><meta property="og:description" content="5 de febrero de 2027 · Hornitos de Huichahue, Temuco. Te invitamos a celebrar con nosotros."><meta property="og:type" content="website"><meta property="og:image" content="https://dirtybossbooking-spec.github.io/karen-y-edison/fotos/portada.jpg">
 <link rel="preload" as="image" href="poster-movil.png" media="(max-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="poster-pc.png" media="(min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,15 +54,19 @@ section{padding:96px 22px;text-align:center;position:relative}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,44px) 14px;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
 nav.sol{background:rgba(251,247,238,.95);backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 0 rgba(218,144,22,.4)}
-nav .lg{font:400 30px 'Pinyon Script',cursive;color:inherit;text-decoration:none}
+nav .lg{white-space:nowrap;font:400 30px 'Pinyon Script',cursive;color:inherit;text-decoration:none}
 nav .ls{display:flex;gap:26px}nav .ls a{color:inherit;text-decoration:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.mn{display:none;background:none;border:0;color:inherit;font:600 13px 'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;align-items:center;gap:12px;padding:8px 0}.mn i,.mn i:before{display:block;width:26px;height:2px;background:currentColor;content:""}.mn i{position:relative}.mn i:before{position:absolute;top:-7px;left:0;width:26px}
+#mnu{position:fixed;inset:0;z-index:70;background:rgba(59,69,39,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s}#mnu.on{opacity:1;pointer-events:auto}#mnu a{color:#f7efdc;text-decoration:none;font-size:30px;letter-spacing:.12em;padding:9px 20px}#mnu a.pill{font-size:15px;margin-top:20px;padding:12px 32px}#mnu button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:20px;background:none;border:0;color:#f7efdc;font-size:40px;line-height:1;cursor:pointer}
+@media(max-width:1100px){nav .ls,nav>.pill{display:none}.mn{display:flex}}
 .pill{display:inline-block;padding:10px 26px;border-radius:40px;border:1px solid currentColor;color:inherit;text-decoration:none;background:none;font:600 13px 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .fill{background:var(--wine);border-color:var(--wine);color:#fff}
 /* portada del sitio */
-#hero{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff;background:linear-gradient(rgba(25,30,15,.25),rgba(25,30,15,.62)),url(fotos/foto-36.jpg) center/cover,radial-gradient(circle at 50% 35%,#6d7a4a,#3b4527 70%) #3b4527;padding:0 22px 12vh}
+#hero{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(15,20,8,.45) 0,rgba(15,20,8,0) 26%,rgba(15,20,8,0) 46%,rgba(15,20,8,.78) 100%),url(fotos/portada.jpg) center 62%/cover no-repeat,radial-gradient(circle at 50% 35%,#6d7a4a,#3b4527 70%) #3b4527;padding:0 22px 12vh}
 #hero h1{font-weight:300;font-size:clamp(50px,11vw,118px);line-height:1;margin:12px 0 18px}#hero h1 i{font-style:normal;color:#e58a9c;font-size:.45em;vertical-align:middle;padding:0 .25em}
-#hero .d{font-size:18px;letter-spacing:.35em}#hero .ey{color:#fff;opacity:.9}
-.sd{position:absolute;bottom:22px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-decoration:none;opacity:.85}
+#hero .d{font-size:18px;letter-spacing:.35em}#hero .in2,#hero .hz{text-shadow:0 2px 18px rgba(0,0,0,.55)}#hero .ey{color:#fff;opacity:.9}
+.sd{position:absolute;bottom:22px;text-align:center;line-height:1.2;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-decoration:none;opacity:.85}
+.chv{display:block;width:12px;height:12px;margin:10px auto 0;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(7px) rotate(45deg)}}
 .hz>*{opacity:0;transform:translateY(20px)}.go .hz>*{animation:up 1.2s forwards}.go .hz>:nth-child(2){animation-delay:.25s}.go .hz>:nth-child(3){animation-delay:.5s}.go .hz>:nth-child(4){animation-delay:.7s}@keyframes up{to{opacity:1;transform:none}}
 /* historia */
 .sp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center;text-align:left}
@@ -122,9 +126,10 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 })();
 </script>
 
-<nav id="nv"><a class="lg" href="#inicio">K &amp; E</a><div class="ls"><a href="#historia">Historia</a><a href="#fecha">Fecha</a><a href="#momentos">Momentos</a><a href="#itinerario">Itinerario</a><a href="#regalos">Regalos</a><a href="#contacto">Contacto</a></div><a class="pill" href="#confirmar">Confirmar</a></nav>
+<nav id="nv"><a class="lg" href="#inicio">K &amp; E</a><div class="ls"><a href="#historia">Historia</a><a href="#fecha">Fecha</a><a href="#momentos">Momentos</a><a href="#itinerario">Itinerario</a><a href="#regalos">Regalos</a><a href="#contacto">Contacto</a></div><a class="pill" href="#confirmar">Confirmar</a><button class="mn" id="mb" aria-label="Abrir menú" aria-expanded="false">Menú <i></i></button></nav>
+<div id="mnu" aria-hidden="true"><button id="mx" aria-label="Cerrar menú">×</button><a href="#historia">Historia</a><a href="#fecha">Fecha</a><a href="#momentos">Momentos</a><a href="#itinerario">Itinerario</a><a href="#regalos">Regalos</a><a href="#contacto">Contacto</a><a class="pill" href="#confirmar">Confirmar</a></div>
 
-<section id="hero"><div id="inicio" class="hz"><span class="ey">Nos casamos</span><h1>Karen <i>♥</i> Edinson</h1><div class="d">05 · 02 · 2027</div><div style="margin-top:6px">Hornitos de Huichahue · Temuco</div></div><a class="sd" href="#historia">Ver invitación ⌄</a></section>
+<section id="hero"><div id="inicio" class="hz"><span class="ey">Nos casamos</span><h1>Karen <i>♥</i> Edinson</h1><div class="d">05 · 02 · 2027</div><div style="margin-top:6px">Hornitos de Huichahue · Temuco</div></div><a class="sd" href="#historia">Ver invitación<span class="chv"></span></a></section>
 
 <section id="historia"><div class="w sp rv"><div class="arch"><img src="fotos/foto-13.jpg" alt="Karen y Edinson a orillas del lago"></div>
 <div><span class="ey">Nuestra historia</span><h2>Cómo empezó todo</h2>
@@ -199,6 +204,7 @@ const cfs=$$('.cf').map(c=>{
  return {go:()=>go(cur+1),ok:()=>!h&&w.vis};
 });
 setInterval(()=>{if(!red&&!document.body.classList.contains('lock'))cfs.forEach(c=>c.ok()&&c.go())},4200);
+const mnu=$('#mnu'),mb=$('#mb');const tg=o=>{mnu.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);mnu.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''};mb.onclick=()=>tg(true);$('#mx').onclick=()=>tg(false);$$('#mnu a').forEach(a=>a.addEventListener('click',()=>tg(false)));addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
 const nv=$('#nv');addEventListener('scroll',()=>nv.classList.toggle('sol',scrollY>innerHeight*.6),{passive:true});
 /* Portada: un toque en cualquier parte reproduce el video del sobre; al terminar se abre la invitación */
 const gate=$('#gate'),gv=$('#gv');let started=false,opened=false;

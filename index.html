@@ -5,7 +5,7 @@
 <meta name="description" content="Karen y Edinson se casan el 5 de febrero de 2027 en Temuco, Araucanía. Te invitamos a celebrar con nosotros.">
 <meta name="theme-color" content="#c9a9ad">
 <meta property="og:title" content="Karen &amp; Edinson · Nos casamos"><meta property="og:description" content="5 de febrero de 2027 · Temuco, Araucanía. Te invitamos a celebrar con nosotros."><meta property="og:type" content="website"><meta property="og:image" content="https://dirtybossbooking-spec.github.io/karen-y-edison/fotos/portada-2-h.jpg">
-<link rel="preload" as="image" href="fotos/portada-1-v.jpg" media="(max-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="fotos/portada-1-h.jpg" media="(min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="poster.jpg" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -98,12 +98,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  .cdn{gap:8px}.cdn div{width:22vw;max-width:78px}.cdn b{font-size:32px}.cf{height:clamp(380px,100vw,460px)}.ar{width:40px;height:40px;font-size:24px}
  .arch{max-width:300px}.arches .arch:last-child{margin-bottom:36px}.tl b{font-size:21px}.tl div{grid-template-columns:46px 1fr;gap:12px}.tl i{width:46px;height:46px;font-size:19px}footer .sc{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.hz>*,.fr>*{opacity:1;transform:none}}
+#gate{background:#efe3d0 url(poster.jpg) center/cover no-repeat!important}#gate video,#gate .fin{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#gate .fin{background:url(final.jpg) center/cover no-repeat;opacity:0;transition:opacity .6s}#gate.end .fin{opacity:1}
 </style></head>
 <body class="lock">
 <div id="gate" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
-<div class="inv"><div class="fr"><span class="a1">Junto a su familia</span><span class="nm">Karen</span><span class="am">&amp;</span><span class="nm b">Edinson</span><span class="dt">05.02.2027</span><span class="pl">Temuco</span><small>CHILE</small></div></div>
-<div class="st s2" id="s2"><div class="dr dl"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="" draggable="false" onerror="this.style.visibility='hidden'"></picture></div></div><div class="dr dd"><div class="dc"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-2-h.jpg"><img src="fotos/portada-2-v.jpg" alt="" draggable="false" onerror="this.style.visibility='hidden'"></picture></div></div><div class="disc"></div></div>
-<div class="st s1" id="s1"><picture><source media="(min-aspect-ratio:1/1)" srcset="fotos/portada-1-h.jpg"><img src="fotos/portada-1-v.jpg" alt="" draggable="false" onerror="this.style.visibility='hidden'" fetchpriority="high"></picture><div class="disc"></div></div></div>
+<video id="gv" src="intro.mp4" poster="poster.jpg" muted playsinline webkit-playsinline preload="auto"></video><div class="fin"></div></div>
 
 <nav id="nv"><a class="lg" href="#inicio">K &amp; E</a><div class="ls"><a href="#historia">Historia</a><a href="#fecha">Fecha</a><a href="#momentos">Momentos</a><a href="#itinerario">Itinerario</a><a href="#regalos">Regalos</a><a href="#contacto">Contacto</a></div><a class="pill" href="#confirmar">Confirmar</a></nav>
 
@@ -182,22 +181,15 @@ const cfs=$$('.cf').map(c=>{
 });
 setInterval(()=>{if(!red&&!document.body.classList.contains('lock'))cfs.forEach(c=>c.ok()&&c.go())},4200);
 const nv=$('#nv');addEventListener('scroll',()=>nv.classList.toggle('sol',scrollY>innerHeight*.6),{passive:true});
-/* Portadas. FP = posición del sello/lazo [x, y, tamaño] como fracción de la imagen */
-const FP={s1:{h:[.5,.495,.23],v:[.492,.505,.49]},s2:{h:[.5,.739,.07],v:[.518,.544,.11]}},gate=$('#gate');
-function place(){['s1','s2'].forEach(k=>{const st=$('#'+k);if(!st)return;const im=$('img',st);if(!im.naturalWidth)return;
- const vw=innerWidth,vh=innerHeight,iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(vw/iw,vh/ih),[fx,fy,kk]=FP[k][iw>ih?'h':'v'],
- x=(vw-iw*sc)/2+fx*iw*sc,yr=(vh-ih*sc)/2+fy*ih*sc,D=Math.max(74,kk*iw*sc*(k=='s2'?1.5:1))*(k=='s2'?.82:1),dc=$('.disc',st);
- Object.assign(dc.style,{left:x+'px',top:yr+'px',width:D+'px',height:D+'px',backgroundImage:`url("${im.currentSrc||im.src}")`,backgroundSize:iw*sc+'px '+ih*sc+'px',backgroundPosition:((vw-iw*sc)/2-(x-D/2))+'px '+((vh-ih*sc)/2-(yr-D/2))+'px'})})}
-$$('#gate img').forEach(i=>{i.addEventListener('load',place);i.complete&&place()});addEventListener('resize',place);
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate([30,40,20])}catch(e){}};
-let stg=0;
-function tap(){const s1=$('#s1'),s2=$('#s2');
- if(stg==0){stg=1;buzz();s1.classList.add('tap');
-  setTimeout(()=>{s1.classList.remove('tap');s1.classList.add('go');s2.classList.add('in');setTimeout(()=>{stg=2;s2.classList.add('rdy')},red?100:1500);setTimeout(()=>s1.remove(),red?300:1900)},red?0:650)}
- else if(stg==2){stg=3;buzz();s2.classList.add('tap');
-  setTimeout(()=>{gate.classList.add('open');
-   setTimeout(()=>{gate.style.opacity=0;document.body.classList.remove('lock');document.body.classList.add('go');scrollTo(0,0)},red?300:5200);
-   setTimeout(()=>gate.remove(),red?900:6600)},red?0:650)}}
+/* Portada: un toque en cualquier parte reproduce el video del sobre; al terminar se abre la invitación */
+const gate=$('#gate'),gv=$('#gv');let started=false,opened=false;
+function openSite(){if(opened)return;opened=true;gate.classList.add('end');
+ setTimeout(()=>{gate.style.opacity=0;document.body.classList.remove('lock');document.body.classList.add('go');scrollTo(0,0)},red?200:1600);
+ setTimeout(()=>gate.remove(),red?900:2900)}
+function tap(){if(started)return;started=true;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+ const p=gv.play();if(p&&p.catch)p.catch(()=>{started=false})}
+gv.addEventListener('ended',openSite);
+gv.addEventListener('error',()=>{started=true;openSite()}); /* si el video no carga, entra igual a la invitación */
 gate.addEventListener('click',tap);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
 /* si falta una foto, se muestra un espacio reservado */
 const miss=t=>{if(t.tagName!=='IMG'||t.closest('#gate')||t.dataset.ph)return;t.dataset.ph=1;const d=document.createElement('div');d.className='ph';d.innerHTML='<b>♥</b>';const f=t.closest('figure');if(f)f.style.width='260px';t.replaceWith(d)};

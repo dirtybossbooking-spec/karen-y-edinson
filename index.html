@@ -4,8 +4,8 @@
 <title>Karen &amp; Edinson · 5 de febrero de 2027</title>
 <meta name="description" content="Karen y Edinson se casan el 5 de febrero de 2027 en Hornitos de Huichahue, Temuco. Te invitamos a celebrar con nosotros.">
 <meta name="theme-color" content="#c9a9ad">
-<meta property="og:title" content="Karen &amp; Edinson · Nos casamos"><meta property="og:description" content="5 de febrero de 2027 · Hornitos de Huichahue, Temuco. Te invitamos a celebrar con nosotros."><meta property="og:type" content="website"><meta property="og:image" content="https://dirtybossbooking-spec.github.io/karen-y-edison/final-pc.jpg">
-<link rel="preload" as="image" href="poster-movil.jpg" media="(max-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="poster-pc.jpg" media="(min-aspect-ratio:1/1)" fetchpriority="high">
+<meta property="og:title" content="Karen &amp; Edinson · Nos casamos"><meta property="og:description" content="5 de febrero de 2027 · Hornitos de Huichahue, Temuco. Te invitamos a celebrar con nosotros."><meta property="og:type" content="website"><meta property="og:image" content="https://dirtybossbooking-spec.github.io/karen-y-edison/final-pc.png">
+<link rel="preload" as="image" href="poster-movil.png" media="(max-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="poster-pc.png" media="(min-aspect-ratio:1/1)" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <script>
 /* Elige el video según la pantalla: horizontal (PC) o vertical (celular) */
 (function(){var g=document.getElementById('gate'),v=document.getElementById('gv'),
-S={pc:{v:'intro-pc.mp4',p:'poster-pc.jpg',f:'final-pc.jpg'},mv:{v:'intro-movil.mp4',p:'poster-movil.jpg',f:'final-movil.jpg'}},cur=null;
+S={pc:{v:'intro-pc.mp4',p:'poster-pc.png',f:'final-pc.png'},mv:{v:'intro-movil.mp4',p:'poster-movil.png',f:'final-movil.png'}},cur=null;
 function use(k){if(cur===k)return;cur=k;var o=S[k];g.classList.toggle('mv',k==='mv');g.style.setProperty('--poster','url('+o.p+')');g.style.setProperty('--final','url('+o.f+')');v.poster=o.p;v.src=o.v;v.load()}
 function pick(){return matchMedia('(min-aspect-ratio:1/1)').matches?'pc':'mv'}
 window.__gate={use:use,pick:pick,cur:function(){return cur},started:false};

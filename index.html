@@ -230,4 +230,4 @@ const show=r=>{const y=r.a=='1',q=+r.q||1;$('#fm').style.display='none';$('#ok')
 $('#f').onsubmit=e=>{e.preventDefault();const r={n:$('#nm').value.trim(),a:$('#as').value,q:$('#qt').value};if(!r.n)return;try{localStorage.setItem('rsvp-ke',JSON.stringify(r))}catch(x){}show(r);$('#confirmar').scrollIntoView({block:'start'})};
 $('#ch').onclick=()=>{$('#ok').style.display='none';$('#fm').style.display='block'};
 try{const r=JSON.parse(localStorage.getItem('rsvp-ke'));if(r&&r.n)show(r)}catch(e){}
-</script></body></html>
+</script><script src="raspe.js"></script></body></html>

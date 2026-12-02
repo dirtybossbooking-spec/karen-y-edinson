@@ -127,7 +127,23 @@ footer{background:none;color:var(--ink)}
 footer .sc{color:var(--wine)}
 body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:url(fotos/marco.png) center/100% 100% no-repeat;mix-blend-mode:multiply;opacity:0;transition:opacity .6s}
 body:has(#nv.sol)::after{opacity:1}
-@media(min-aspect-ratio:1/1){body::after{background-image:url(fotos/marco-pc.png)}}</style></head><body class="lock">
+@media(min-aspect-ratio:1/1){body::after{background-image:url(fotos/marco-pc.png)}}
+
+/* DRESS CODE (nuevo) */
+.dresscode{background:radial-gradient(circle at 20% 10%,#fff3dc 0%,transparent 50%),radial-gradient(circle at 80% 90%,#f7dfb8 0%,transparent 50%),#fdf0dc;text-align:center;color:var(--old)}
+.dc-title{font-size:clamp(52px,12vw,72px);font-weight:500;line-height:.9;margin:0;color:var(--old)}
+.dc-title span{display:block;font:400 clamp(70px,17vw,100px)/1 'Pinyon Script',cursive;color:var(--wine);margin-top:-4px}
+.dc-sub{display:flex;align-items:center;justify-content:center;gap:14px;max-width:520px;margin:14px auto 18px}
+.dc-sub i{flex:1;height:1px;background:var(--gold)}
+.dc-sub p{margin:0;font-variant:small-caps;letter-spacing:.12em;font-size:26px}
+.dc-img{display:block;width:100%;max-width:480px;margin:0 auto;mix-blend-mode:multiply}
+.dc-text{max-width:520px;margin:20px auto 28px;font-style:italic;font-size:22px;line-height:1.5;color:var(--old)}
+.dc-script h3{margin:0;font:400 clamp(34px,8vw,42px)/1.1 'Pinyon Script',cursive;color:var(--old);white-space:nowrap}
+.dc-colors{display:flex;justify-content:center;gap:16px;margin-top:8px}
+.dc-colors span{position:relative;width:58px;height:58px;border-radius:50%;background:var(--c);border:1px solid rgba(218,144,22,.35)}
+.dc-colors span:after{content:"";position:absolute;left:50%;top:50%;width:120%;height:2px;background:var(--wine);transform:translate(-50%,-50%) rotate(-40deg)}
+.dc-colors span:nth-child(4):after{background:var(--old)}
+</style></head><body class="lock">
 <div id="gate" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
 <div class="bgb"></div><div class="bgb2"></div><video id="gv" muted playsinline webkit-playsinline preload="auto"></video><div class="fin"></div></div>
 
@@ -165,15 +181,20 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 <p style="margin-bottom:22px">Para que celebremos juntos</p>
 <a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio+Karen+y+Edinson&dates=20270205/20270206&location=Hornitos+de+Huichahue,+Temuco,+Chile" target="_blank" rel="noopener">Agregar al calendario</a>
 </div></section>
- 
-<section class="alt"><div class="n rv"><span class="ey">Código de vestimenta</span><h2>Casual elegante</h2><div class="rule">✦</div>
-<p>Nuestra celebración es campestre. Te sugerimos calzado cómodo para disfrutar del entorno al aire libre y un abrigo ligero para la noche.</p>
-<span class="ey" style="margin-top:26px">Colores a evitar</span>
-<div class="sw"><span><i style="background:#fff"></i>Blanco</span><span><i style="background:#f3e6c8"></i>Crema</span><span><i style="background:#cfd0d4"></i>Gris perla</span></div>
-<span class="ey" style="margin-top:26px">Paleta que nos inspira</span>
-<p>Verde oliva, terracota, mostaza, coral y burdeos. Si quieres, acompáñalos en tu vestuario.</p>
-<div class="sw"><i style="background:#8a9a86"></i><i style="background:#e0a01e"></i><i style="background:#d9531a"></i><i style="background:#e0665f"></i><i style="background:#a0092f"></i><i style="background:#4f5d3a"></i></div>
-<img class="mood zm" src="fotos/foto-35.jpg" alt="Inspiración de flores y paleta de colores"></div></section>
+
+<section class="dresscode rv">
+  <h2 class="dc-title">Dress<span>Code</span></h2>
+  <div class="dc-sub"><i></i><p>Formal Campestre</p><i></i></div>
+  <img class="dc-img" src="fotos/dresscode-perchero.png" alt="Looks sugeridos">
+  <p class="dc-text">Queremos verte deslumbrante, pero ante todo que disfrutes y estes a gusto. Ven con tu prenda elegante favorita o la combinación que te haga sentir más comod@ considerando que celebraremos en el campo.</p>
+  <div class="dc-sub dc-script"><i></i><h3>Colores a Evitar</h3><i></i></div>
+  <div class="dc-colors">
+    <span style="--c:#faf8f4"></span>
+    <span style="--c:#c9c4c4"></span>
+    <span style="--c:#dcc3a3"></span>
+    <span style="--c:#e3dcc0"></span>
+  </div>
+</section>
 
 <section id="momentos"><div class="w rv"><span class="ey">Galería</span><h2>Nuestros momentos</h2><div class="rule">✦</div>
 <div class="cfw"><div class="cf" data-ids="02,03,04,05,06,07,08,09,10,14,15,16,17,18,19,20,21,24,33,28,30,29,26,27,31"></div><button class="ar pv" aria-label="Anterior">‹</button><button class="ar nx" aria-label="Siguiente">›</button><div class="dots"></div></div></div></section>

@@ -170,6 +170,23 @@ section.it-sec{--corner:clamp(120px,26vw,320px);overflow:hidden;padding:clamp(11
 .it-in.in .it-list li{opacity:1;transform:none}
 .fdw{position:relative;z-index:3;overflow:hidden;margin:-34px 0;pointer-events:none}
 .fd{display:block;position:relative;left:50%;transform:translateX(-50%);width:max(100%,560px);max-width:900px;aspect-ratio:900/140}
+
+/* ===== RASPE PARA REVELAR (nuevo) ===== */
+.arches .rsp{position:relative;width:46%;margin:0}
+.rsp-a{aspect-ratio:900/1182;border-radius:50% 50% 2% 2%/38% 38% 1.5% 1.5%}
+.rsp-o{aspect-ratio:1000/1078;border-radius:50%/46.4%;margin-bottom:60px!important}
+.rsp>img,.rsp>.ph{position:absolute;inset:1.6%;width:96.8%;height:96.8%;object-fit:cover;display:block;border-radius:inherit;min-height:0}
+.rsp:after{content:"";position:absolute;inset:1.6%;border-radius:inherit;border:3px solid #d9a63a;pointer-events:none;opacity:0;transition:opacity 1s .3s}
+.rsp.done:after{opacity:1}
+.rsp-o>img,.rsp-o>.ph{inset:1% 4.6%;width:90.8%;height:98%;border-radius:50%/45%}
+.rsp-o:after{inset:1% 4.6%;border-radius:50%/45%}
+.rsp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .9s;animation:rspGlow 3.6s ease-in-out infinite;outline-offset:-6px}
+.rsp.rasp canvas{animation:none}
+.rsp.done canvas{opacity:0;pointer-events:none;animation:none}
+@keyframes rspGlow{50%{filter:brightness(1.07) drop-shadow(0 0 10px rgba(218,144,22,.55))}}
+@media(min-width:1001px){#itinerario .w.sp{max-width:1120px;grid-template-columns:1.2fr 1fr}.arches .rsp{width:47%}}
+@media(max-width:1000px){#itinerario .sp{grid-template-columns:1fr;text-align:center}.arches{width:100%;max-width:640px;margin:0 auto}}
+@media(max-width:600px){.arches{flex-direction:column;align-items:center;gap:22px}.arches .rsp{width:min(84vw,360px)}.rsp-o{margin-bottom:0!important}}
 </style></head><body class="lock">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
@@ -273,7 +290,7 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 <div class="cfw"><div class="cf" data-ids="00,11,12,22,23,25"></div><button class="ar pv" aria-label="Anterior">‹</button><button class="ar nx" aria-label="Siguiente">›</button><div class="dots"></div></div></div></section>
 
 <div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
-<section id="itinerario"><div class="w sp rv"><div class="arches"><div class="arch"><img class="zm" src="fotos/foto-36.jpg" alt="Arco de ceremonia con flores"></div><div class="arch"><img class="zm" src="fotos/foto-34.jpg" alt="Pasillo de ceremonia con pétalos"></div></div>
+<section id="itinerario"><div class="w sp rv"><div class="arches"><div class="rsp rsp-a" data-cover="fotos/raspe-arco.webp" data-label="Raspa para revelar la foto del arco de ceremonia"><img class="zm" src="fotos/foto-36.jpg" alt="Arco de ceremonia con flores"><canvas aria-hidden="true"></canvas></div><div class="rsp rsp-o" data-cover="fotos/raspe-ovalo.webp" data-label="Raspa para revelar la foto del pasillo de ceremonia"><img class="zm" src="fotos/foto-34.jpg" alt="Pasillo de ceremonia con pétalos"><canvas aria-hidden="true"></canvas></div></div>
 <div><span class="ey">Itinerario</span><h2>Un día para recordar</h2>
 <p>Queremos compartir contigo uno de los días más importantes de nuestras vidas, rodeados del cariño de quienes forman parte de nuestra historia.</p>
 <p>Hemos preparado cada momento con mucha ilusión para celebrar, brindar y disfrutar juntos hasta el amanecer.</p>
@@ -695,4 +712,29 @@ const show=r=>{const y=r.a=='1',q=+r.q||1;$('#fm').style.display='none';$('#ok')
 $('#f').onsubmit=e=>{e.preventDefault();const r={n:$('#nm').value.trim(),a:$('#as').value,q:$('#qt').value};if(!r.n)return;try{localStorage.setItem('rsvp-ke',JSON.stringify(r))}catch(x){}show(r);$('#confirmar').scrollIntoView({block:'start'})};
 $('#ch').onclick=()=>{$('#ok').style.display='none';$('#fm').style.display='block'};
 try{const r=JSON.parse(localStorage.getItem('rsvp-ke'));if(r&&r.n)show(r)}catch(e){}
+</script><script>
+/* Raspe para revelar: se raspa con el dedo o el mouse; al pasar ~50% se revela sola */
+(()=>{document.querySelectorAll('.rsp').forEach(box=>{
+ const cv=box.querySelector('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true}),cover=new Image(),
+  sm=document.createElement('canvas'),sx=sm.getContext('2d',{willReadFrequently:true});sm.width=48;sm.height=56;
+ let ready=false,done=false,base=1,drawing=false,last=null,t0=0;
+ const opaque=()=>{sx.clearRect(0,0,48,56);sx.drawImage(cv,0,0,48,56);const d=sx.getImageData(0,0,48,56).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>128)n++;return n};
+ const paint=()=>{const r=box.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*k),h=Math.round(r.height*k);
+  if(!w||!h||(w===cv.width&&h===cv.height))return;
+  let old=null;if(ready){old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0)}
+  cv.width=w;cv.height=h;ctx.globalCompositeOperation='source-over';ctx.drawImage(old||cover,0,0,w,h);
+  if(!ready){ready=true;base=Math.max(1,opaque())}};
+ const finish=()=>{if(done)return;done=true;box.classList.add('done');cv.removeAttribute('tabindex');cv.removeAttribute('role')};
+ const check=()=>{if(!done&&1-opaque()/base>=.5)finish()};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ const stroke=(a,b)=>{ctx.globalCompositeOperation='destination-out';ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=Math.max(30,cv.width*.09);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()};
+ cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label',box.dataset.label||'Raspa para revelar');
+ cv.addEventListener('pointerdown',e=>{if(done||!ready)return;drawing=true;cv.setPointerCapture(e.pointerId);last=pos(e);stroke(last,last);box.classList.add('rasp');e.preventDefault()});
+ cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);stroke(last,p);last=p;const n=performance.now();if(n-t0>180){t0=n;check()}});
+ ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{if(!drawing)return;drawing=false;check()}));
+ cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}});
+ cover.onload=()=>{paint();new ResizeObserver(()=>{if(!done&&ready)paint()}).observe(box)};
+ cover.onerror=()=>{cv.remove();box.classList.add('done')};
+ cover.src=box.dataset.cover;
+})})();
 </script><script src="raspe.js"></script></body></html>

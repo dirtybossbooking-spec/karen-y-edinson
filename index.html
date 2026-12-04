@@ -85,8 +85,6 @@ nav .ls{display:flex;gap:26px}nav .ls a{color:inherit;text-decoration:none;font-
 .cf img{height:100%;width:auto;display:block;border:7px solid #fffaf0;box-shadow:0 18px 40px rgba(40,30,10,.35);border-radius:3px;max-width:78vw;object-fit:cover}
 .ar{position:absolute;top:44%;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(251,247,238,.92);color:var(--ink);font:28px/1 serif;cursor:pointer}.pv{left:clamp(6px,3vw,40px)}.nx{right:clamp(6px,3vw,40px)}
 .dots{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--gold);opacity:.35;transition:.4s}.dots i.on{opacity:1;transform:scale(1.5);background:var(--wine)}
-/* itinerario */
-.tl{text-align:left;margin-top:22px}.tl div{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(218,144,22,.35)}.tl i{width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);display:grid;place-content:center;font-style:normal;color:var(--wine);font-size:22px}.tl b{font-size:24px;font-weight:600;display:block;line-height:1.2}.tl small{font-size:17px;color:var(--gold);font-weight:600;letter-spacing:.08em}
 /* rsvp y contacto */
 form{max-width:460px;margin:26px auto 0;text-align:left;display:grid;gap:16px}label{font-size:17px;display:grid;gap:4px}
 input,select{font:inherit;font-size:16px;padding:11px 4px;border:0;border-bottom:1px solid var(--ol);background:transparent;color:var(--ink);border-radius:0}
@@ -100,7 +98,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:760px){nav .ls{display:none}.sp{grid-template-columns:1fr;text-align:center}section{padding:64px 20px}body{font-size:18px;line-height:1.65}
  nav .pill{padding:8px 18px;font-size:12px}#hero h1{font-size:clamp(54px,17vw,84px);line-height:1.02}#hero h1 i{display:block;font-size:.34em;padding:.15em 0}#hero .d{font-size:16px}
  .cdn{gap:8px}.cdn div{width:22vw;max-width:78px}.cdn b{font-size:32px}.cf{height:clamp(380px,100vw,460px)}.ar{width:40px;height:40px;font-size:24px}
- .arch{max-width:300px}.arches .arch:last-child{margin-bottom:36px}.tl b{font-size:21px}.tl div{grid-template-columns:46px 1fr;gap:12px}.tl i{width:46px;height:46px;font-size:19px}footer .sc{font-size:44px}}
+ .arch{max-width:300px}.arches .arch:last-child{margin-bottom:36px}footer .sc{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.hz>*,.fr>*{opacity:1;transform:none}}
 #gate{background:#efe3d0 var(--poster) center/cover no-repeat!important}
 #gate .bgb,#gate .bgb2{position:absolute;inset:-8%;filter:blur(30px);transform:scale(1.1)}
@@ -146,7 +144,87 @@ body:has(#nv.sol)::after{opacity:1}
 body{background:radial-gradient(circle at 20% 10%,#fff3dc 0%,transparent 50%),radial-gradient(circle at 80% 90%,#f7dfb8 0%,transparent 50%),#fdf0dc}
 .dresscode{background:none}
 nav.sol{background:rgba(253,240,220,.95)}
+
+/* ===== ITINERARIO FLORAL + SEPARADORES (nuevo) ===== */
+section.it-sec{--corner:clamp(120px,26vw,320px);overflow:hidden;padding:clamp(110px,calc(var(--corner)*.6),150px) clamp(14px,4vw,40px) calc(var(--corner)*.45 + 36px)}
+.it-in{position:relative;z-index:1}
+.it-corner{position:absolute;z-index:0;width:var(--corner);aspect-ratio:1;pointer-events:none}
+.it-corner.tl{top:-8px;left:-8px}.it-corner.br{bottom:-8px;right:-8px;transform:scale(-1,-1)}
+.it-corner.tr{top:-8px;right:-8px;width:calc(var(--corner)*.5);transform:scaleX(-1)}
+.it-corner.bl{bottom:-8px;left:-8px;width:calc(var(--corner)*.5);transform:scaleY(-1)}
+.it-title{font:400 clamp(46px,10vw,78px)/1.1 'Pinyon Script',cursive;color:var(--ol);margin:0}
+.it-title em{font-style:normal;color:var(--wine);font-size:1.3em;margin-left:.05em}
+.it-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:clamp(8px,2vw,16px) auto clamp(28px,5vw,48px);max-width:360px}
+.it-rule:before,.it-rule:after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--wine))}.it-rule:after{transform:scaleX(-1)}
+.it-rule svg{width:30px;height:28px;flex:none}
+.it-list{--ic:clamp(52px,9vw,76px);--gap:clamp(14px,2.4vw,22px);list-style:none;width:100%;max-width:700px;margin:0 auto;padding:0;text-align:left}
+.it-list li{position:relative;display:grid;grid-template-columns:var(--ic) 1fr;align-items:center;gap:clamp(8px,2vw,16px);margin-bottom:var(--gap)}
+.it-list li:last-child{margin-bottom:0}
+.it-list li:not(:last-child):after{content:"";position:absolute;z-index:2;left:calc(var(--ic)/2 - 4px);top:calc(var(--ic) - 3px);width:8px;height:calc(var(--gap) + 6px);border-radius:3px;background:var(--wine)}
+.it-ic{width:var(--ic);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff9ee;border:2px solid #c98a1a;box-shadow:0 3px 8px rgba(147,2,42,.12)}
+.it-ic svg,.it-ic img{width:62%;height:62%;object-fit:contain}
+.it-pill{display:flex;align-items:center;gap:clamp(8px,2vw,18px);min-height:calc(var(--ic)*.78);padding:clamp(8px,1.6vw,14px) clamp(14px,3vw,30px);border-radius:999px;background:linear-gradient(90deg,rgba(246,212,176,.92),rgba(251,234,212,.86));box-shadow:inset 0 0 0 1px rgba(218,144,22,.25)}
+.it-pill time{flex:none;color:var(--c,var(--wine));font:700 clamp(1.45rem,4.8vw,2.45rem)/1 'Cormorant Garamond',serif;letter-spacing:.01em}
+.it-pill span{border-left:2px solid rgba(63,68,42,.5);padding-left:clamp(8px,2vw,18px);font-weight:500;font-size:clamp(1.02rem,3.3vw,1.6rem);line-height:1.15;text-align:left}
+.it-in .it-list li{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--i)*70ms)}
+.it-in.in .it-list li{opacity:1;transform:none}
+.fdw{position:relative;z-index:3;overflow:hidden;margin:-34px 0;pointer-events:none}
+.fd{display:block;position:relative;left:50%;transform:translateX(-50%);width:max(100%,560px);max-width:900px;aspect-ratio:900/140}
 </style></head><body class="lock">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="vine" x1="1" x2="0"><stop offset="0" stop-color="#566040"/><stop offset="1" stop-color="#566040" stop-opacity="0"/></linearGradient>
+  <symbol id="leaf" viewBox="0 0 40 80"><path d="M20 78C2 56 2 24 20 2c18 22 18 54 0 76z" fill="currentColor"/><path d="M20 76V12" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" fill="none"/></symbol>
+  <symbol id="sun" viewBox="-50 -50 100 100">
+    <g fill="#e0a01c"><ellipse cy="-31" rx="10" ry="20"/><ellipse cy="-31" rx="10" ry="20" transform="rotate(45)"/><ellipse cy="-31" rx="10" ry="20" transform="rotate(90)"/><ellipse cy="-31" rx="10" ry="20" transform="rotate(135)"/><ellipse cy="-31" rx="10" ry="20" transform="rotate(180)"/><ellipse cy="-31" rx="10" ry="20" transform="rotate(225)"/><ellipse cy="-31" rx="10" ry="20" transform="rotate(270)"/><ellipse cy="-31" rx="10" ry="20" transform="rotate(315)"/></g>
+    <g fill="#f4c25a"><ellipse cy="-26" rx="8" ry="15" transform="rotate(22)"/><ellipse cy="-26" rx="8" ry="15" transform="rotate(67)"/><ellipse cy="-26" rx="8" ry="15" transform="rotate(112)"/><ellipse cy="-26" rx="8" ry="15" transform="rotate(157)"/><ellipse cy="-26" rx="8" ry="15" transform="rotate(202)"/><ellipse cy="-26" rx="8" ry="15" transform="rotate(247)"/><ellipse cy="-26" rx="8" ry="15" transform="rotate(292)"/><ellipse cy="-26" rx="8" ry="15" transform="rotate(337)"/></g>
+    <circle r="15" fill="#5a3a1c"/><circle r="8" fill="#2f1d0e"/>
+  </symbol>
+  <symbol id="dahlia" viewBox="-50 -50 100 100">
+    <g fill="#9a0b32"><ellipse cy="-32" rx="11" ry="18"/><ellipse cy="-32" rx="11" ry="18" transform="rotate(45)"/><ellipse cy="-32" rx="11" ry="18" transform="rotate(90)"/><ellipse cy="-32" rx="11" ry="18" transform="rotate(135)"/><ellipse cy="-32" rx="11" ry="18" transform="rotate(180)"/><ellipse cy="-32" rx="11" ry="18" transform="rotate(225)"/><ellipse cy="-32" rx="11" ry="18" transform="rotate(270)"/><ellipse cy="-32" rx="11" ry="18" transform="rotate(315)"/></g>
+    <g fill="#c4204a"><ellipse cy="-22" rx="9" ry="14" transform="rotate(22)"/><ellipse cy="-22" rx="9" ry="14" transform="rotate(67)"/><ellipse cy="-22" rx="9" ry="14" transform="rotate(112)"/><ellipse cy="-22" rx="9" ry="14" transform="rotate(157)"/><ellipse cy="-22" rx="9" ry="14" transform="rotate(202)"/><ellipse cy="-22" rx="9" ry="14" transform="rotate(247)"/><ellipse cy="-22" rx="9" ry="14" transform="rotate(292)"/><ellipse cy="-22" rx="9" ry="14" transform="rotate(337)"/></g>
+    <g fill="#d63e5e"><ellipse cy="-11" rx="7" ry="10"/><ellipse cy="-11" rx="7" ry="10" transform="rotate(60)"/><ellipse cy="-11" rx="7" ry="10" transform="rotate(120)"/><ellipse cy="-11" rx="7" ry="10" transform="rotate(180)"/><ellipse cy="-11" rx="7" ry="10" transform="rotate(240)"/><ellipse cy="-11" rx="7" ry="10" transform="rotate(300)"/></g>
+    <circle r="6" fill="#6e0522"/>
+  </symbol>
+  <symbol id="rose" viewBox="-50 -50 100 100"><circle r="40" fill="#e8736a"/><circle r="29" fill="#e0524f"/><circle r="40" fill="none" stroke="#c9443f" stroke-width="2"/><path d="M-18 2a18 18 0 0 1 36 0 12 12 0 0 1-24 5 7 7 0 0 1 14-3" fill="none" stroke="#a82a38" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="berries" viewBox="0 0 60 60"><path d="M8 58C20 40 30 26 48 8M30 32c8-2 14-8 16-14" fill="none" stroke="#566040" stroke-width="2"/><g fill="#d9541a"><circle cx="48" cy="8" r="5"/><circle cx="46" cy="20" r="4.5"/><circle cx="30" cy="32" r="4.5"/><circle cx="18" cy="46" r="4"/></g></symbol>
+
+  <!-- Racimo de esquina -->
+  <symbol id="cluster" viewBox="0 0 320 320">
+    <use href="#leaf" x="215" y="0" width="40" height="80" transform="rotate(60 235 40)" style="color:#566040"/>
+    <use href="#leaf" x="235" y="70" width="34" height="68" transform="rotate(110 252 104)" style="color:#8a9a86"/>
+    <use href="#leaf" x="0" y="215" width="40" height="80" transform="rotate(-20 20 255)" style="color:#566040"/>
+    <use href="#leaf" x="70" y="235" width="34" height="68" transform="rotate(-70 87 269)" style="color:#8a9a86"/>
+    <use href="#leaf" x="130" y="110" width="36" height="72" transform="rotate(30 148 146)" style="color:#566040"/>
+    <use href="#berries" x="205" y="125" width="70" height="70"/>
+    <use href="#sun" x="-8" y="-8" width="156" height="156"/>
+    <use href="#dahlia" x="112" y="8" width="112" height="112"/>
+    <use href="#rose" x="14" y="128" width="96" height="96"/>
+    <use href="#rose" x="128" y="140" width="62" height="62"/>
+  </symbol>
+
+  <!-- Separador: mitad izquierda + centro -->
+  <g id="half">
+    <path d="M440 72C380 36 320 104 250 70S110 86 20 64" fill="none" stroke="url(#vine)" stroke-width="2.5" stroke-linecap="round"/>
+    <use href="#leaf" x="330" y="26" width="22" height="44" transform="rotate(-35 341 48)" style="color:#566040"/>
+    <use href="#leaf" x="300" y="80" width="22" height="44" transform="rotate(150 311 102)" style="color:#8a9a86"/>
+    <use href="#leaf" x="205" y="38" width="20" height="40" transform="rotate(-30 215 58)" style="color:#566040"/>
+    <use href="#leaf" x="170" y="76" width="20" height="40" transform="rotate(160 180 96)" style="color:#8a9a86"/>
+    <use href="#leaf" x="95" y="52" width="18" height="36" transform="rotate(-50 104 70)" style="color:#566040"/>
+    <use href="#berries" x="240" y="16" width="44" height="44"/>
+    <circle cx="150" cy="82" r="4" fill="#e0a01c"/><circle cx="62" cy="70" r="3.5" fill="#d9541a"/><circle cx="270" cy="88" r="3.5" fill="#d63e5e"/>
+  </g>
+  <g id="center">
+    <use href="#leaf" x="418" y="0" width="30" height="60" transform="rotate(-40 433 30)" style="color:#566040"/>
+    <use href="#leaf" x="452" y="0" width="30" height="60" transform="rotate(40 467 30)" style="color:#566040"/>
+    <use href="#dahlia" x="360" y="50" width="76" height="76"/>
+    <use href="#rose" x="466" y="52" width="72" height="72"/>
+    <use href="#sun" x="394" y="12" width="112" height="112"/>
+  </g>
+  <symbol id="fd" viewBox="0 0 900 140"><use href="#half"/><use href="#half" transform="translate(900 0) scale(-1 1)"/><use href="#center"/></symbol>
+</defs>
+</svg>
+
 <div id="gate" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
 <div class="bgb"></div><div class="bgb2"></div><video id="gv" muted playsinline webkit-playsinline preload="auto"></video><div class="fin"></div></div>
 
@@ -172,6 +250,7 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 <em>Quién diría que aquel primer encuentro marcaría el comienzo de todo. Lo que empezó como una simple amistad se fue tejiendo con complicidad, sin imaginar que el destino nos guardaba este presente.</em>
 <p>Con los años, esa conexión se convirtió en nuestro hogar, y el amor, en el motor de nuestra familia. Hoy queremos celebrar todo lo construido y el comienzo de este nuevo capítulo, rodeados de quienes han sido parte de nuestra historia.</p><p class="sc" style="font-size:38px">Karen y Edinson</p></div></div></section>
 
+<div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
 <section id="fecha"><div class="n rv"><span class="ey">Save the date</span>
 <div class="rule">♥</div>
 <div style="font-size:24px;letter-spacing:.3em;text-transform:uppercase">Viernes</div>
@@ -185,20 +264,47 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 <a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio+Karen+y+Edinson&dates=20270205/20270206&location=Hornitos+de+Huichahue,+Temuco,+Chile" target="_blank" rel="noopener">Agregar al calendario</a>
 </div></section>
 
+<div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
 <section id="momentos"><div class="w rv"><span class="ey">Galería</span><h2>Nuestros momentos</h2><div class="rule">✦</div>
 <div class="cfw"><div class="cf" data-ids="02,03,04,05,06,07,08,09,10,14,15,16,17,18,19,20,21,24,33,28,30,29,26,27,31"></div><button class="ar pv" aria-label="Anterior">‹</button><button class="ar nx" aria-label="Siguiente">›</button><div class="dots"></div></div></div></section>
 
+<div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
 <section class="alt"><div class="w rv"><span class="ey">Nuestra familia</span><h2>Quienes nos acompañan</h2><div class="rule">✦</div>
 <div class="cfw"><div class="cf" data-ids="00,11,12,22,23,25"></div><button class="ar pv" aria-label="Anterior">‹</button><button class="ar nx" aria-label="Siguiente">›</button><div class="dots"></div></div></div></section>
 
+<div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
 <section id="itinerario"><div class="w sp rv"><div class="arches"><div class="arch"><img class="zm" src="fotos/foto-36.jpg" alt="Arco de ceremonia con flores"></div><div class="arch"><img class="zm" src="fotos/foto-34.jpg" alt="Pasillo de ceremonia con pétalos"></div></div>
 <div><span class="ey">Itinerario</span><h2>Un día para recordar</h2>
 <p>Queremos compartir contigo uno de los días más importantes de nuestras vidas, rodeados del cariño de quienes forman parte de nuestra historia.</p>
 <p>Hemos preparado cada momento con mucha ilusión para celebrar, brindar y disfrutar juntos hasta el amanecer.</p>
 <p>Para que no te pierdas ningún detalle, te esperamos puntualmente a las 16:00 hrs para dar inicio a nuestra ceremonia.</p>
-<h2 style="font-size:clamp(28px,5vw,38px);margin-top:26px">Así será el día</h2>
-<div class="tl"><div><i>✿</i><span><small>16:00</small><b>Recepción «Nos Reunimos»</b></span></div><div><i>♥</i><span><small>16:40</small><b>El «Sí acepto» · Ceremonia</b></span></div><div><i>✦</i><span><small>17:45</small><b>Brindemos</b></span></div><div><i>❦</i><span><small>19:45</small><b>A la mesa</b></span></div><div><i>♪</i><span><small>21:45</small><b>Nuestro primer baile</b></span></div><div><i>★</i><span><small>22:30</small><b>¡A celebrar!</b></span></div><div><i>☾</i><span><small>02:00</small><b>Recarga de energía</b></span></div></div></div></div></section>
+</div></div></section>
 
+<section id="asi-sera" class="it-sec" aria-labelledby="it-t">
+<svg class="it-corner tl" aria-hidden="true"><use href="#cluster"/></svg><svg class="it-corner br" aria-hidden="true"><use href="#cluster"/></svg><svg class="it-corner tr" aria-hidden="true"><use href="#cluster"/></svg><svg class="it-corner bl" aria-hidden="true"><use href="#cluster"/></svg>
+<div class="it-in rv"><h2 class="it-title" id="it-t">Así será el <em>día</em></h2>
+<div class="it-rule" aria-hidden="true"><svg viewBox="0 0 30 28"><path d="M15 26S2 17 2 9a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 8-13 17-13 17z" fill="none" stroke="#9a0b32" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+<ol class="it-list">
+    <li style="--i:0;--c:#9a0b32"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#fff" stroke="#9a0b32" stroke-width="3"/><path d="M24 12v12l8 5" fill="none" stroke="#9a0b32" stroke-width="3" stroke-linecap="round"/></svg></span>
+      <div class="it-pill"><time datetime="16:00">16:00</time><span>Recepción “Nos Reunimos”</span></div></li>
+    <li style="--i:1;--c:#d9541a"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="30" r="10" fill="none" stroke="#d9a21b" stroke-width="3.5"/><circle cx="30" cy="30" r="10" fill="none" stroke="#c98a1a" stroke-width="3.5"/><path d="M19 11l5-5 5 5-5 7z" fill="#d63e5e" stroke="#9a0b32" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+      <div class="it-pill"><time datetime="16:40">16:40</time><span>El “Sí, acepto” Ceremonia</span></div></li>
+    <li style="--i:2;--c:#566040"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-14 17 26)"><path d="M13 8h8l-1 14a3 3 0 0 1-6 0z" fill="#f7dc8c" stroke="#c98a1a" stroke-width="2"/><path d="M17 25v12M12 38h10" stroke="#c98a1a" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(14 31 26) translate(14 0)"><path d="M13 8h8l-1 14a3 3 0 0 1-6 0z" fill="#f7dc8c" stroke="#c98a1a" stroke-width="2"/><path d="M17 25v12M12 38h10" stroke="#c98a1a" stroke-width="2" stroke-linecap="round"/></g></svg></span>
+      <div class="it-pill"><time datetime="17:45">17:45</time><span>Brindemos</span></div></li>
+    <li style="--i:3;--c:#d9541a"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8v12M12 8v8a4 4 0 0 0 8 0V8M16 20v20M32 8c-5 4-5 14 0 18v14" fill="none" stroke="#2f2a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="it-pill"><time datetime="19:45">19:45</time><span>A la mesa</span></div></li>
+    <li style="--i:4;--c:#9a0b32"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S7 29 7 17a9 9 0 0 1 17-3 9 9 0 0 1 17 3c0 12-17 23-17 23z" fill="#d63e5e"/><path d="M27 14v14a3.5 3.5 0 1 1-2.2-3.2V18l7-2v-4z" fill="#fff"/></svg></span>
+      <div class="it-pill"><time datetime="21:45">21:45</time><span>Nuestro primer baile</span></div></li>
+    <li style="--i:5;--c:#d9541a"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 17c0-7 24-7 24 0" fill="none" stroke="#3b342c" stroke-width="2"/><rect x="6" y="17" width="36" height="22" rx="3" fill="#8a7d6c" stroke="#3b342c" stroke-width="2"/><circle cx="16" cy="29" r="6" fill="#d8cfc0" stroke="#3b342c" stroke-width="2"/><circle cx="32" cy="29" r="6" fill="#d8cfc0" stroke="#3b342c" stroke-width="2"/><rect x="19" y="21" width="10" height="5" rx="1" fill="#efe6d4"/></svg></span>
+      <div class="it-pill"><time datetime="22:30">22:30</time><span>¡A celebrar!</span></div></li>
+    <li style="--i:6;--c:#9a0b32"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c3 4 3 7 0 9-3-2-3-5 0-9z" fill="#f2a516"/><rect x="20" y="15" width="8" height="19" rx="2" fill="#f7ecd2" stroke="#c98a1a" stroke-width="1.5"/><path d="M11 41c4-6 22-6 26 0z" fill="#c98a1a"/><path d="M9 30c5 0 7 5 9 9M39 30c-5 0-7 5-9 9" stroke="#566040" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+      <div class="it-pill"><time datetime="02:00">02:00</time><span>Recarga de energía</span></div></li>
+    <li style="--i:7;--c:#c98a1a"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 31l4-9a4 4 0 0 1 4-3h18a4 4 0 0 1 4 3l4 9v6H7z" fill="#fff" stroke="#3b342c" stroke-width="2" stroke-linejoin="round"/><path d="M15 27h18" stroke="#3b342c" stroke-width="2"/><circle cx="15" cy="37" r="3.5" fill="#3b342c"/><circle cx="33" cy="37" r="3.5" fill="#3b342c"/><path d="M14 41v4M24 42v4M34 41v4" stroke="#c98a1a" stroke-width="3" stroke-linecap="round"/></svg></span>
+      <div class="it-pill"><time datetime="04:30">04:30</time><span>Hasta siempre</span></div></li>
+  </ol></div></section>
+
+
+<div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
 <section id="dresscode" class="dresscode rv">
   <h2 class="dc-title">Dress<span>Code</span></h2>
   <div class="dc-sub"><i></i><p>Formal Campestre</p><i></i></div>
@@ -213,6 +319,7 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
   </div>
 </section>
 
+<div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
 <!-- SECCIÓN REGALOS (con pago por Mercado Pago) -->
 
 <style>
@@ -525,16 +632,19 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 })();
 </script>
 
+<div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
 <section id="confirmar"><div class="n rv"><div id="fm"><span class="ey">Confirma tu asistencia</span><h2>¿Nos acompañas?</h2><div class="rule">✦</div><p>Cuéntanos si podrás venir. Nos ayuda a preparar todo con cariño.</p>
 <form id="f"><label>Nombre completo<input id="nm" required maxlength="60" autocomplete="name"></label><label>Asistencia<select id="as"><option value="1">Sí, asistiré</option><option value="0">No podré asistir</option></select></label><label id="ql">Cantidad de personas<input id="qt" type="number" min="1" max="10" value="1" inputmode="numeric"></label><button class="pill fill" type="submit">Confirmar</button></form></div>
 <div id="ok"><span class="ey">Respuesta lista</span><h3 id="gr"></h3><p id="ms"></p><div class="rs"><span id="rn"></span><span id="ra"></span></div>
 <a class="pill fill" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><p style="margin-top:14px;font-size:16px;opacity:.8">Toca el botón para que tu respuesta les llegue a Karen y Edinson.</p>
 <a class="pill" id="ic" target="_blank" rel="noopener" style="margin-top:8px" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio%20Karen%20y%20Edinson&dates=20270205T190000Z/20270206T050000Z&location=Hornitos%20de%20Huichahue%2C%20Temuco%2C%20Chile">Agregar al calendario</a><br><button class="lk" id="ch">Cambiar mi respuesta</button></div></div></section>
 
+<div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
 <section id="contacto" class="alt"><div class="n rv"><span class="ey">Contacto</span><h2>Contáctanos</h2><p>Si tienes alguna pregunta, no dudes en contactarnos.</p>
 <div class="ct"><span class="ey">Novia</span><h3>Karen</h3><a href="tel:+56956237519">+56 9 5623 7519</a><br><a class="lk" href="https://wa.me/56956237519" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
 <div class="ct" style="border:0"><span class="ey">Novio</span><h3>Edinson</h3><a href="tel:+56945345091">+56 9 4534 5091</a><br><a class="lk" href="https://wa.me/56945345091" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></div></section>
 
+<div class="fdw"><svg class="fd" aria-hidden="true"><use href="#fd"/></svg></div>
 <footer><div class="sc">Karen &amp; Edinson</div><div style="letter-spacing:.3em">05 · 02 · 2027 · HORNITOS DE HUICHAHUE, TEMUCO</div></footer>
 <div id="lb"><img alt=""></div>
 

@@ -285,7 +285,7 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 
 <div class="fdw"><img class="fd" src="separador-floral.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 <section class="alt"><div class="w rv"><span class="ey">Nuestra familia</span><h2>Quienes nos acompañan</h2><div class="rule">✦</div>
-<div class="cfw"><div class="cf" data-ids="f01,f02,f03,f04,f05,f06,f07"></div><button class="ar pv" aria-label="Anterior">‹</button><button class="ar nx" aria-label="Siguiente">›</button><div class="dots"></div></div></div></section>
+<div class="cfw"><div class="cf" data-ids="f01,f02,f03,f04,f05,f06,f07" data-start="2"></div><button class="ar pv" aria-label="Anterior">‹</button><button class="ar nx" aria-label="Siguiente">›</button><div class="dots"></div></div></div></section>
 
 <div class="fdw"><img class="fd" src="separador-floral.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 <section id="itinerario"><div class="w sp rv"><div class="arches"><div class="rsp rsp-a" data-cover="fotos/raspe-arco.webp" data-label="Raspa para revelar la foto de la familia"><img class="zm fam" src="fotos/familia.jpg" alt="Karen, Edinson y su familia reunidos en la mesa"><canvas aria-hidden="true"></canvas></div><div class="rsp rsp-o" data-cover="fotos/raspe-ovalo.webp" data-label="Raspa para revelar la foto de Karen y Edinson"><img class="zm par" src="fotos/pareja.jpg" alt="Karen y Edinson sonriendo en una selfie"><canvas aria-hidden="true"></canvas></div></div>
@@ -680,7 +680,7 @@ const cfs=$$('.cf').map(c=>{
  c.onclick=e=>{const f=e.target.closest('figure');if(!f)return;const j=fg.indexOf(f);if(j!=cur)go(j);else{const im=$('img',f);im&&lb(im.src)}};
  $('.pv',w).onclick=()=>go(cur-1);$('.nx',w).onclick=()=>go(cur+1);
  let x0=null;c.onpointerdown=e=>x0=e.clientX;c.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>45)go(cur+(e.clientX<x0?1:-1));x0=null};
- let h=0;w.onmouseenter=()=>h=1;w.onmouseleave=()=>h=0;io.observe(w);addEventListener('resize',()=>go(cur));go(0);
+ let h=0;w.onmouseenter=()=>h=1;w.onmouseleave=()=>h=0;io.observe(w);addEventListener('resize',()=>go(cur));go(+c.dataset.start||0);
  return {go:()=>go(cur+1),ok:()=>!h&&w.vis};
 });
 setInterval(()=>{if(!red&&!document.body.classList.contains('lock'))cfs.forEach(c=>c.ok()&&c.go())},4200);

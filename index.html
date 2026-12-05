@@ -158,7 +158,7 @@ section.it-sec{overflow:hidden;padding:clamp(60px,9vw,100px) clamp(14px,4vw,40px
 .it-list li:last-child{margin-bottom:0}
 .it-list li:not(:last-child):after{content:"";position:absolute;z-index:2;left:calc(var(--ic)/2 - 4px);top:calc(var(--ic) - 3px);width:8px;height:calc(var(--gap) + 6px);border-radius:3px;background:var(--wine)}
 .it-ic{width:var(--ic);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff9ee;border:2px solid #c98a1a;box-shadow:0 3px 8px rgba(147,2,42,.12)}
-.it-ic svg,.it-ic img{width:62%;height:62%;object-fit:contain}
+.it-ic svg{width:62%;height:62%;object-fit:contain}.it-ic img{width:100%;height:100%;object-fit:contain;display:block}.it-ic img.auto{width:94%;height:94%}
 .it-pill{display:flex;align-items:center;gap:clamp(8px,2vw,18px);min-height:calc(var(--ic)*.78);padding:clamp(8px,1.6vw,14px) clamp(14px,3vw,30px);border-radius:999px;background:linear-gradient(90deg,rgba(246,212,176,.92),rgba(251,234,212,.86));box-shadow:inset 0 0 0 1px rgba(218,144,22,.25)}
 .it-pill time{flex:none;color:var(--c,var(--wine));font:700 clamp(1.45rem,4.8vw,2.45rem)/1 'Cormorant Garamond',serif;letter-spacing:.01em}
 .it-pill span{border-left:2px solid rgba(63,68,42,.5);padding-left:clamp(8px,2vw,18px);font-weight:500;font-size:clamp(1.02rem,3.3vw,1.6rem);line-height:1.15;text-align:left}
@@ -300,21 +300,21 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 <div class="it-in rv"><h2 class="it-title" id="it-t">Así será el <em>día</em></h2>
 <div class="it-rule" aria-hidden="true"><svg viewBox="0 0 30 28"><path d="M15 26S2 17 2 9a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 8-13 17-13 17z" fill="none" stroke="#9a0b32" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
 <ol class="it-list">
-    <li style="--i:0;--c:#9a0b32"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#fff" stroke="#9a0b32" stroke-width="3"/><path d="M24 12v12l8 5" fill="none" stroke="#9a0b32" stroke-width="3" stroke-linecap="round"/></svg></span>
+    <li style="--i:0;--c:#9a0b32"><span class="it-ic"><img src="fotos/itinerario/reloj.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <div class="it-pill"><time datetime="16:00">16:00</time><span>Recepción “Nos Reunimos”</span></div></li>
-    <li style="--i:1;--c:#d9541a"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="30" r="10" fill="none" stroke="#d9a21b" stroke-width="3.5"/><circle cx="30" cy="30" r="10" fill="none" stroke="#c98a1a" stroke-width="3.5"/><path d="M19 11l5-5 5 5-5 7z" fill="#d63e5e" stroke="#9a0b32" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <li style="--i:1;--c:#d9541a"><span class="it-ic"><img src="fotos/itinerario/anillos.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <div class="it-pill"><time datetime="16:40">16:40</time><span>El “Sí, acepto” Ceremonia</span></div></li>
-    <li style="--i:2;--c:#566040"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-14 17 26)"><path d="M13 8h8l-1 14a3 3 0 0 1-6 0z" fill="#f7dc8c" stroke="#c98a1a" stroke-width="2"/><path d="M17 25v12M12 38h10" stroke="#c98a1a" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(14 31 26) translate(14 0)"><path d="M13 8h8l-1 14a3 3 0 0 1-6 0z" fill="#f7dc8c" stroke="#c98a1a" stroke-width="2"/><path d="M17 25v12M12 38h10" stroke="#c98a1a" stroke-width="2" stroke-linecap="round"/></g></svg></span>
+    <li style="--i:2;--c:#566040"><span class="it-ic"><img src="fotos/itinerario/brindis.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <div class="it-pill"><time datetime="17:45">17:45</time><span>Brindemos</span></div></li>
-    <li style="--i:3;--c:#d9541a"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8v12M12 8v8a4 4 0 0 0 8 0V8M16 20v20M32 8c-5 4-5 14 0 18v14" fill="none" stroke="#2f2a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <li style="--i:3;--c:#d9541a"><span class="it-ic"><img src="fotos/itinerario/cubiertos.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <div class="it-pill"><time datetime="19:45">19:45</time><span>A la mesa</span></div></li>
-    <li style="--i:4;--c:#9a0b32"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S7 29 7 17a9 9 0 0 1 17-3 9 9 0 0 1 17 3c0 12-17 23-17 23z" fill="#d63e5e"/><path d="M27 14v14a3.5 3.5 0 1 1-2.2-3.2V18l7-2v-4z" fill="#fff"/></svg></span>
+    <li style="--i:4;--c:#9a0b32"><span class="it-ic"><img src="fotos/itinerario/baile.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <div class="it-pill"><time datetime="21:45">21:45</time><span>Nuestro primer baile</span></div></li>
-    <li style="--i:5;--c:#d9541a"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 17c0-7 24-7 24 0" fill="none" stroke="#3b342c" stroke-width="2"/><rect x="6" y="17" width="36" height="22" rx="3" fill="#8a7d6c" stroke="#3b342c" stroke-width="2"/><circle cx="16" cy="29" r="6" fill="#d8cfc0" stroke="#3b342c" stroke-width="2"/><circle cx="32" cy="29" r="6" fill="#d8cfc0" stroke="#3b342c" stroke-width="2"/><rect x="19" y="21" width="10" height="5" rx="1" fill="#efe6d4"/></svg></span>
+    <li style="--i:5;--c:#d9541a"><span class="it-ic"><img src="fotos/itinerario/radio.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <div class="it-pill"><time datetime="22:30">22:30</time><span>¡A celebrar!</span></div></li>
-    <li style="--i:6;--c:#9a0b32"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c3 4 3 7 0 9-3-2-3-5 0-9z" fill="#f2a516"/><rect x="20" y="15" width="8" height="19" rx="2" fill="#f7ecd2" stroke="#c98a1a" stroke-width="1.5"/><path d="M11 41c4-6 22-6 26 0z" fill="#c98a1a"/><path d="M9 30c5 0 7 5 9 9M39 30c-5 0-7 5-9 9" stroke="#566040" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+    <li style="--i:6;--c:#9a0b32"><span class="it-ic"><img src="fotos/itinerario/vela.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <div class="it-pill"><time datetime="02:00">02:00</time><span>Recarga de energía</span></div></li>
-    <li style="--i:7;--c:#c98a1a"><span class="it-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 31l4-9a4 4 0 0 1 4-3h18a4 4 0 0 1 4 3l4 9v6H7z" fill="#fff" stroke="#3b342c" stroke-width="2" stroke-linejoin="round"/><path d="M15 27h18" stroke="#3b342c" stroke-width="2"/><circle cx="15" cy="37" r="3.5" fill="#3b342c"/><circle cx="33" cy="37" r="3.5" fill="#3b342c"/><path d="M14 41v4M24 42v4M34 41v4" stroke="#c98a1a" stroke-width="3" stroke-linecap="round"/></svg></span>
+    <li style="--i:7;--c:#c98a1a"><span class="it-ic"><img class="auto" src="fotos/itinerario/auto.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
       <div class="it-pill"><time datetime="04:30">04:30</time><span>Hasta siempre</span></div></li>
   </ol></div></section>
 

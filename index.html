@@ -281,7 +281,7 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 
 <div class="fdw"><img class="fd" src="separador-floral.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 <section id="momentos"><div class="w rv"><span class="ey">Galería</span><h2>Nuestros momentos</h2><div class="rule">✦</div>
-<div class="cfw"><div class="cf" data-ids="02,03,04,05,06,07,08,09,10,14,15,16,17,18,19,20,21,24,33,28,30,29,26,27,31"></div><button class="ar pv" aria-label="Anterior">‹</button><button class="ar nx" aria-label="Siguiente">›</button><div class="dots"></div></div></div></section>
+<div class="cfw"><div class="cf" data-ids="m01,m02,m03,m04,m05,m06,m07,m08,m09,m10,m11,m12,m13,m14,m15,m16,m17,m18,m19,m20,m21,m22,m23"></div><button class="ar pv" aria-label="Anterior">‹</button><button class="ar nx" aria-label="Siguiente">›</button><div class="dots"></div></div></div></section>
 
 <div class="fdw"><img class="fd" src="separador-floral.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 <section class="alt"><div class="w rv"><span class="ey">Nuestra familia</span><h2>Quienes nos acompañan</h2><div class="rule">✦</div>
@@ -671,7 +671,7 @@ const lb=s=>{$('#lb img').src=s;$('#lb').classList.add('on')};
 document.addEventListener('click',e=>{if(e.target.matches('.zm'))lb(e.target.dataset.full||e.target.src);else if(e.target.closest('#lb'))$('#lb').classList.remove('on')});
 const cfs=$$('.cf').map(c=>{
  const ids=c.dataset.ids.split(','),n=ids.length,w=c.parentElement,ds=$('.dots',w);let cur=0;
- c.innerHTML=ids.map((i,k)=>`<figure><img src="fotos/foto-${i}.jpg" alt="Karen y Edinson, foto ${k+1}" draggable="false"></figure>`).join('');
+ c.innerHTML=ids.map((i,k)=>`<figure><img src="fotos/${/^\d+$/.test(i)?'foto-'+i:i}.jpg" alt="Karen y Edinson, foto ${k+1}" draggable="false" decoding="async"${k>4?' loading="lazy"':''}></figure>`).join('');
  ds.innerHTML=ids.map(()=>'<i></i>').join('');
  const fg=$$('figure',c),dd=$$('i',ds);
  const go=k=>{cur=(k+n)%n;const m=innerWidth<700;fg.forEach((f,j)=>{let d=j-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d),x=d*(m?88:190)+Math.sign(d)*(m?46:80);

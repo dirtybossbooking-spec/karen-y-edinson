@@ -286,7 +286,7 @@ addEventListener('resize',function(){if(!window.__gate.started)use(pick())});
 <div class="cfw"><div class="cf" data-ids="00,11,12,22,23,25"></div><button class="ar pv" aria-label="Anterior">‹</button><button class="ar nx" aria-label="Siguiente">›</button><div class="dots"></div></div></div></section>
 
 <div class="fdw"><img class="fd" src="separador-floral.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
-<section id="itinerario"><div class="w sp rv"><div class="arches"><div class="rsp rsp-a" data-cover="fotos/raspe-arco.webp" data-label="Raspa para revelar la foto del arco de ceremonia"><img class="zm" src="fotos/foto-36.jpg" alt="Arco de ceremonia con flores"><canvas aria-hidden="true"></canvas></div><div class="rsp rsp-o" data-cover="fotos/raspe-ovalo.webp" data-label="Raspa para revelar la foto del pasillo de ceremonia"><img class="zm" src="fotos/foto-34.jpg" alt="Pasillo de ceremonia con pétalos"><canvas aria-hidden="true"></canvas></div></div>
+<section id="itinerario"><div class="w sp rv"><div class="arches"><div class="rsp rsp-a" data-cover="fotos/raspe-arco.webp" data-label="Raspa para revelar la foto de la familia"><img class="zm" src="fotos/familia-arco.jpg" data-full="fotos/familia.jpg" alt="Karen, Edinson y su familia reunidos en la mesa"><canvas aria-hidden="true"></canvas></div><div class="rsp rsp-o" data-cover="fotos/raspe-ovalo.webp" data-label="Raspa para revelar la foto del pasillo de ceremonia"><img class="zm" src="fotos/foto-34.jpg" alt="Pasillo de ceremonia con pétalos"><canvas aria-hidden="true"></canvas></div></div>
 <div><span class="ey">Itinerario</span><h2>Un día para recordar</h2>
 <p>Queremos compartir contigo uno de los días más importantes de nuestras vidas, rodeados del cariño de quienes forman parte de nuestra historia.</p>
 <p>Hemos preparado cada momento con mucha ilusión para celebrar, brindar y disfrutar juntos hasta el amanecer.</p>
@@ -666,7 +666,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const io=new IntersectionObserver(l=>l.forEach(x=>{x.target.vis=x.isIntersecting;if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
 $$('.rv').forEach(e=>io.observe(e));
 const lb=s=>{$('#lb img').src=s;$('#lb').classList.add('on')};
-document.addEventListener('click',e=>{if(e.target.matches('.zm'))lb(e.target.src);else if(e.target.closest('#lb'))$('#lb').classList.remove('on')});
+document.addEventListener('click',e=>{if(e.target.matches('.zm'))lb(e.target.dataset.full||e.target.src);else if(e.target.closest('#lb'))$('#lb').classList.remove('on')});
 const cfs=$$('.cf').map(c=>{
  const ids=c.dataset.ids.split(','),n=ids.length,w=c.parentElement,ds=$('.dots',w);let cur=0;
  c.innerHTML=ids.map((i,k)=>`<figure><img src="fotos/foto-${i}.jpg" alt="Karen y Edinson, foto ${k+1}" draggable="false"></figure>`).join('');
